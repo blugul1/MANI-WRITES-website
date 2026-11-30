@@ -1,0 +1,330 @@
+/* مانی رائیٹس: شیلف صاف، ریڈر بہار کا باغ */
+:root {
+  --navy: #0A1A3B;
+  --sea: #3DAB94;
+  --sea-dark: #2E8C78;
+  --cream: #F7F3EA;
+  --paper: #FFFDF7;
+  --ink: #1E2A26;
+  --muted: #6B7280;
+  --line: #E3DCCB;
+  /* باغ کی رنگت */
+  --garden-bg: #FDF9F0;
+  --garden-paper: #FFFDF8;
+  --garden-ink: #33503F;
+  --garden-muted: #7A8B7E;
+  --sage: #A8C5A0;
+  --sage-soft: #DCEAD5;
+  --sage-deep: #7FA98C;
+  --blush: #F6C9D4;
+  --blush-soft: #F9DCE3;
+  --sky: #C4E3F2;
+  --sky-soft: #DDEFF7;
+  --butter: #FFF3B0;
+  --hl-note: #C8E6C9;
+  --hl-change: #FFD6DE;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Noto Nastaliq Urdu", serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 2.2;
+}
+a { color: var(--sea-dark); }
+h1, h2, h3 { line-height: 1.9; }
+
+/* ---------- شیلف ---------- */
+.site-header {
+  background: var(--navy);
+  color: #fff;
+  text-align: center;
+  padding: 2.5rem 1rem 2rem;
+}
+.site-header h1 { margin: 0; font-size: 2.2rem; }
+.site-tagline { margin: 0.4rem 0 1rem; color: #BFE3D2; font-size: 1rem; }
+.site-nav a {
+  color: #fff; text-decoration: none; margin: 0 0.8rem;
+  border-bottom: 2px solid var(--sea); padding-bottom: 0.2rem;
+}
+.site-nav a:hover { color: var(--sea); }
+main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+.shelf-intro {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+  padding: 1rem 1.4rem; text-align: center;
+}
+.category { margin: 2.5rem 0; }
+.category-title {
+  font-size: 1.6rem; color: var(--navy);
+  border-bottom: 3px solid var(--sea); padding-bottom: 0.3rem;
+}
+.category-sub { color: var(--muted); margin-top: 0.2rem; }
+.subgroup { margin: 1.5rem 0; }
+.subgroup-title { font-size: 1.2rem; color: var(--sea-dark); }
+.book-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem;
+}
+.book-card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+  overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: 0 2px 8px rgba(10, 26, 59, 0.06);
+}
+.book-cover {
+  background: linear-gradient(135deg, var(--navy), #14324F);
+  color: #fff; padding: 1.4rem 1rem; text-align: center; min-height: 120px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.book-cover h3 { margin: 0; font-size: 1.25rem; }
+.book-cover .book-subtitle { color: #BFE3D2; font-size: 0.85rem; margin: 0.3rem 0 0; }
+.book-card-body { padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
+.book-author { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.book-meta { margin: 0; font-size: 0.9rem; }
+.card-price { margin: 0; font-weight: 700; color: var(--sea-dark); }
+.card-note { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.badge {
+  display: inline-block; font-size: 0.8rem; border-radius: 999px;
+  padding: 0.1rem 0.7rem; margin-inline-end: 0.3rem;
+}
+.badge-published { background: #E6F4EA; color: #1E6B3A; border: 1px solid #A8D5B5; }
+.badge-draft { background: #FFF4D6; color: #7A5A00; border: 1px solid #E8D9A0; }
+.badge-soon { background: #EAF2F8; color: #2E5A78; border: 1px solid #BFD9E8; }
+.card-actions { margin-top: auto; display: flex; gap: 0.6rem; padding-top: 0.6rem; }
+.card-status { color: var(--muted); font-size: 0.9rem; }
+.btn {
+  display: inline-block; text-decoration: none; border-radius: 999px;
+  padding: 0.35rem 1.2rem; font-size: 0.95rem; cursor: pointer;
+  border: 1px solid transparent; font-family: inherit; line-height: 2;
+}
+.btn-read { background: var(--sea); color: #fff; }
+.btn-read:hover { background: var(--sea-dark); }
+.btn-store { background: var(--navy); color: #fff; }
+.btn-store:hover { background: #14324F; }
+.log-section, .store-section {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+  padding: 1.2rem 1.4rem; margin: 2.5rem 0;
+}
+.log-table, .price-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.log-table th, .log-table td, .price-table td {
+  border-bottom: 1px solid var(--line); padding: 0.35rem 0.5rem; text-align: right;
+}
+.site-footer {
+  text-align: center; color: var(--muted); padding: 1.5rem 1rem 2rem; font-size: 0.9rem;
+}
+
+/* ---------- ریڈر: بہار کا باغ ---------- */
+body.reader-page {
+  background: var(--garden-bg);
+  color: var(--garden-ink);
+  line-height: 2.4;
+}
+.reader-progress {
+  position: fixed; top: 0; right: 0; left: 0; height: 5px; z-index: 60;
+  background: var(--sage-soft);
+}
+#progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--sage-deep), var(--blush)); }
+.garden-header {
+  background: linear-gradient(135deg, var(--sage-soft) 0%, var(--sky-soft) 55%, var(--blush-soft) 100%);
+  text-align: center; padding: 2.2rem 1rem 1.8rem;
+  border-bottom-left-radius: 36px; border-bottom-right-radius: 36px;
+}
+.garden-motifs { display: flex; justify-content: center; align-items: center; gap: 0.6rem; }
+.garden-motifs .motif-butterfly { width: 54px; height: auto; }
+.garden-motifs .motif-flower { width: 30px; height: auto; }
+.garden-kicker { margin: 0.2rem 0 0; color: var(--sage-deep); font-size: 0.95rem; }
+.garden-header h1 { margin: 0.2rem 0; font-size: 2.1rem; color: var(--garden-ink); }
+.garden-header .book-subtitle { margin: 0; color: var(--garden-muted); }
+.garden-header .book-author { margin: 0.3rem 0 0; }
+.garden-header .book-meta { margin: 0.1rem 0; font-size: 0.9rem; color: var(--garden-muted); }
+.garden-header .book-price { margin: 0.1rem 0; font-weight: 700; color: var(--sage-deep); }
+.reader-toolbar { display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+.reader-toolbar button, .tool-link {
+  font-family: inherit; font-size: 0.9rem; cursor: pointer; text-decoration: none;
+  background: rgba(255, 253, 248, 0.85); color: var(--garden-ink);
+  border: 1px solid var(--sage); border-radius: 999px; padding: 0.15rem 0.9rem; line-height: 2;
+}
+.reader-toolbar button:hover, .tool-link:hover { background: #fff; border-color: var(--sage-deep); }
+.reader-main { max-width: 760px; margin: 0 auto; padding: 1rem; }
+.toc {
+  background: var(--garden-paper); border: 1px solid var(--sage-soft);
+  border-radius: 20px; padding: 0.8rem 1.4rem; margin: 1.2rem 0;
+}
+.toc h2 { margin: 0 0 0.4rem; font-size: 1.2rem; color: var(--sage-deep); }
+.toc ol { margin: 0; padding-inline-start: 1.2rem; }
+.toc li { margin: 0.15rem 0; }
+.toc-part {
+  list-style: none; font-weight: 700; color: var(--sage-deep);
+  margin-top: 0.7rem !important; padding-inline-start: 0;
+}
+.toc a { text-decoration: none; color: var(--garden-ink); }
+.toc a:hover { color: var(--sage-deep); text-decoration: underline; }
+.reader-body {
+  background: var(--garden-paper);
+  border: 1px solid var(--sage-soft);
+  border-radius: 24px;
+  padding: 1.6rem 1.8rem;
+  box-shadow: 0 4px 24px rgba(127, 169, 140, 0.12);
+  font-size: 20px;
+  line-height: 2.6;
+}
+.reader-body.en {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.9; text-align: left;
+}
+.reader-body.en h2, .reader-body.en h3, .reader-body.en h4 { text-align: left; }
+.unit { scroll-margin-top: 1rem; }
+.unit-heading {
+  display: flex; align-items: center; justify-content: center; gap: 0.7rem;
+  text-align: center; margin: 1rem 0 0.6rem;
+}
+.unit-heading h2 { margin: 0; font-size: 1.5rem; color: var(--sage-deep); }
+.unit-heading .motif-flower { width: 26px; height: auto; flex: none; }
+.part-divider {
+  display: flex; align-items: center; justify-content: center; gap: 0.7rem;
+  margin: 1.6rem 0 0.4rem; color: var(--sage-deep); font-weight: 700;
+}
+.part-divider .motif-flower { width: 22px; height: auto; }
+.wave-divider {
+  display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+  margin: 1.6rem 0;
+}
+.wave-divider .wave-svg { width: 120px; height: 12px; }
+.wave-divider .motif-flower { width: 22px; height: auto; }
+.reader-body h3 { color: var(--sage-deep); font-size: 1.2rem; margin: 1.2rem 0 0.3rem; }
+.reader-body h4 { color: var(--garden-muted); font-size: 1.05rem; margin: 1rem 0 0.2rem; }
+.reader-body p { margin: 0.7rem 0; }
+.reader-body blockquote {
+  margin: 1rem 0; padding: 0.4rem 1.2rem;
+  border-inline-start: 4px solid var(--blush);
+  background: var(--blush-soft); border-radius: 12px;
+}
+.reader-body ul, .reader-body ol { padding-inline-start: 1.4rem; }
+.reader-body li { margin: 0.3rem 0; }
+.storybox {
+  background: var(--sky-soft); border: 1px dashed var(--sky);
+  border-radius: 16px; padding: 0.6rem 1.2rem; margin: 1rem 0;
+}
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+.reader-body table { border-collapse: collapse; width: 100%; font-size: 0.85em; }
+.reader-body th, .reader-body td {
+  border: 1px solid var(--sage-soft); padding: 0.3rem 0.6rem; text-align: right;
+}
+.reader-body th { background: var(--sage-soft); }
+.soft-rule { border: none; border-top: 2px dotted var(--sage); margin: 1.6rem auto; width: 60%; }
+.checkbox {
+  display: inline-block; width: 0.9em; height: 0.9em;
+  border: 2px solid var(--sage-deep); border-radius: 3px; vertical-align: middle;
+}
+.fill { display: inline-block; min-width: 4em; border-bottom: 1px dotted var(--garden-muted); }
+.reader-nav {
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  margin-top: 1.6rem; padding-top: 1rem; border-top: 1px dashed var(--sage-soft);
+}
+.reader-nav-link { text-decoration: none; font-size: 0.95rem; }
+.reader-nav-link:hover { text-decoration: underline; }
+.reader-end { text-align: center; margin: 2rem 0; }
+.reader-end .motif-butterfly { width: 60px; height: auto; }
+.reader-end p { margin: 0.4rem 0 0.8rem; }
+
+/* تتلی کی ہلکی سی جنبش */
+@keyframes butterfly-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+.motif-butterfly { animation: butterfly-bob 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .motif-butterfly { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- ایڈٹ سسٹم: نوٹس ---------- */
+mark.hl-highlight { background: var(--butter); border-radius: 4px; padding: 0 0.1em; }
+mark.hl-note { background: var(--hl-note); border-radius: 4px; padding: 0 0.1em; }
+mark.hl-change { background: var(--hl-change); border-radius: 4px; padding: 0 0.1em; }
+mark.hl-flash { outline: 3px solid var(--sage-deep); outline-offset: 2px; }
+.note-toolbar {
+  position: fixed; z-index: 80; background: var(--garden-paper);
+  border: 1px solid var(--sage); border-radius: 999px; padding: 0.2rem;
+  box-shadow: 0 4px 16px rgba(51, 80, 63, 0.2); display: flex; gap: 0.2rem;
+}
+.note-toolbar button {
+  font-family: inherit; font-size: 0.85rem; cursor: pointer;
+  background: transparent; border: none; border-radius: 999px; padding: 0.2rem 0.8rem; line-height: 2;
+}
+.note-toolbar button:hover { background: var(--sage-soft); }
+.note-dialog {
+  position: fixed; z-index: 90; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(92vw, 480px); background: var(--garden-paper);
+  border: 1px solid var(--sage); border-radius: 20px; padding: 1.2rem 1.4rem;
+  box-shadow: 0 12px 40px rgba(51, 80, 63, 0.25);
+}
+.note-dialog h3 { margin: 0 0 0.4rem; color: var(--sage-deep); }
+.note-dialog-quote {
+  background: var(--sage-soft); border-radius: 10px; padding: 0.4rem 0.8rem;
+  font-size: 0.9rem; margin: 0 0 0.8rem;
+}
+.note-dialog label { font-size: 0.9rem; color: var(--garden-muted); }
+.note-dialog textarea {
+  width: 100%; font-family: inherit; font-size: 1rem; line-height: 2;
+  border: 1px solid var(--sage); border-radius: 12px; padding: 0.5rem 0.8rem;
+  background: #fff; color: var(--garden-ink);
+}
+.note-dialog-actions { display: flex; gap: 0.6rem; margin-top: 0.8rem; }
+.note-dialog-actions button {
+  font-family: inherit; font-size: 0.95rem; cursor: pointer;
+  border-radius: 999px; padding: 0.2rem 1.2rem; line-height: 2;
+}
+#note-dialog-save { background: var(--sage-deep); color: #fff; border: 1px solid var(--sage-deep); }
+#note-dialog-cancel { background: transparent; border: 1px solid var(--sage); color: var(--garden-ink); }
+.notes-panel {
+  position: fixed; z-index: 70; top: 0; bottom: 0; left: 0;
+  width: min(92vw, 380px); background: var(--garden-paper);
+  border-inline-end: 1px solid var(--sage); box-shadow: 4px 0 24px rgba(51, 80, 63, 0.15);
+  display: flex; flex-direction: column; padding: 1rem;
+}
+.notes-panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+.notes-panel-head h2 { margin: 0; font-size: 1.15rem; color: var(--sage-deep); }
+.notes-panel-actions { display: flex; gap: 0.4rem; }
+.notes-panel-actions button {
+  font-family: inherit; font-size: 0.8rem; cursor: pointer;
+  border-radius: 999px; padding: 0.1rem 0.7rem; line-height: 2;
+  background: var(--sage-soft); border: 1px solid var(--sage); color: var(--garden-ink);
+}
+.notes-panel-hint { font-size: 0.85rem; color: var(--garden-muted); margin: 0.4rem 0; }
+.notes-list { overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 0.7rem; }
+.note-item {
+  border: 1px solid var(--sage-soft); border-radius: 14px; padding: 0.6rem 0.8rem;
+  background: #fff;
+}
+.note-item .note-badge {
+  display: inline-block; font-size: 0.8rem; border-radius: 999px; padding: 0 0.7rem;
+  background: var(--sage-soft); color: var(--sage-deep);
+}
+.note-item .note-badge.type-change { background: var(--hl-change); color: #8A2F42; }
+.note-item .note-badge.type-note { background: var(--hl-note); color: #2E5A34; }
+.note-item .note-chapter { font-size: 0.85rem; color: var(--garden-muted); margin: 0.2rem 0; }
+.note-item .note-quote { font-size: 0.9rem; margin: 0.2rem 0; }
+.note-item .note-text { margin: 0.2rem 0; }
+.note-item .note-actions { display: flex; gap: 0.5rem; margin-top: 0.4rem; }
+.note-item .note-actions button {
+  font-family: inherit; font-size: 0.8rem; cursor: pointer;
+  background: transparent; border: 1px solid var(--sage); border-radius: 999px;
+  padding: 0 0.7rem; line-height: 2; color: var(--garden-ink);
+}
+.notes-panel-foot { padding-top: 0.7rem; border-top: 1px dashed var(--sage-soft); }
+.notes-panel-foot button {
+  font-family: inherit; font-size: 0.85rem; cursor: pointer;
+  background: transparent; border: 1px solid var(--blush); color: #8A2F42;
+  border-radius: 999px; padding: 0.1rem 0.9rem; line-height: 2;
+}
+.note-toast {
+  position: fixed; z-index: 95; bottom: 1.2rem; right: 50%; transform: translateX(50%);
+  background: var(--garden-ink); color: #fff; border-radius: 999px;
+  padding: 0.3rem 1.2rem; font-size: 0.9rem; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+@media (max-width: 640px) {
+  .reader-body { padding: 1rem 1.1rem; font-size: 19px; }
+  .book-grid { grid-template-columns: 1fr; }
+  .garden-header h1 { font-size: 1.7rem; }
+}
