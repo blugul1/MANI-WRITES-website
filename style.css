@@ -289,6 +289,8 @@ mark.hl-flash { outline: 3px solid var(--sage-deep); outline-offset: 2px; }
   border-inline-end: 1px solid var(--sage); box-shadow: 4px 0 24px rgba(51, 80, 63, 0.15);
   display: flex; flex-direction: column; padding: 1rem;
 }
+/* display:flex اوپر hidden کی ڈیفالٹ چھپائی کو ختم کر دیتا ہے، اس لیے یہ اصول ضروری ہے، ورنہ پینل بند نہیں ہوتا */
+.notes-panel[hidden] { display: none; }
 .notes-panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
 .notes-panel-head h2 { margin: 0; font-size: 1.15rem; color: var(--sage-deep); }
 .notes-panel-actions { display: flex; gap: 0.4rem; }
