@@ -124,7 +124,7 @@
       "words": 21322,
       "markers": 1,
       "images_dropped": 0,
-      "em_dash": 37
+      "em_dash": 269
     },
     {
       "slug": "book-pehla-saal",
@@ -133,7 +133,7 @@
       "words": 21303,
       "markers": 12,
       "images_dropped": 0,
-      "em_dash": 106
+      "em_dash": 375
     },
     {
       "slug": "book-7-conversations-before-nikah",
@@ -142,7 +142,7 @@
       "words": 27917,
       "markers": 9,
       "images_dropped": 0,
-      "em_dash": 83
+      "em_dash": 463
     },
     {
       "slug": "book-bache-ka-ghussa",
@@ -160,7 +160,7 @@
       "words": 184787,
       "markers": 0,
       "images_dropped": 0,
-      "em_dash": 14
+      "em_dash": 153
     },
     {
       "slug": "book-hilm",
@@ -592,7 +592,7 @@
       "words": 23540,
       "markers": 0,
       "images_dropped": 0,
-      "em_dash": 10
+      "em_dash": 0
     },
     {
       "slug": "book-team-sazi",
@@ -601,7 +601,7 @@
       "words": 23607,
       "markers": 0,
       "images_dropped": 0,
-      "em_dash": 10
+      "em_dash": 2
     },
     {
       "slug": "book-customer-aur-aitemad",
@@ -610,7 +610,7 @@
       "words": 23533,
       "markers": 0,
       "images_dropped": 0,
-      "em_dash": 18
+      "em_dash": 68
     }
   ],
   "total_units": 952,

@@ -28,6 +28,9 @@ body.gate-locked > *:not(#gate-overlay):not(#gate-logout) { display: none !impor
 .gate-hint { color: #7A8A7D; font-size: 0.85rem; margin: 16px 0 0; }
 #gate-logout { position: fixed; top: 12px; inset-inline-start: 12px; z-index: 900; padding: 6px 12px; font-family: inherit; font-size: 0.85rem; color: #33503F; background: #FFFDF8; border: 1px solid #A8C5A0; border-radius: 999px; cursor: pointer; box-shadow: 0 2px 8px rgba(51, 80, 63, 0.10); }
 #gate-logout[hidden] { display: none; }
+/* v3: گیٹ کا "باہر نکلیں" بٹن ہر جگہ چھپا دیا گیا (gate.js کو ہاتھ نہیں لگایا)؛
+   لاگ آؤٹ صرف شیلف کے ہیڈر سے ہوتا ہے (shelf.js)، تصدیق پوچھ کر۔ */
+#gate-logout { display: none !important; }
 </style>
 
 </head>
@@ -41,6 +44,7 @@ body.gate-locked > *:not(#gate-overlay):not(#gate-logout) { display: none !impor
     <a href="#log">مسودوں کا لاگ</a>
     <a href="#store">سٹور</a>
   </nav>
+  <button type="button" id="shelf-logout" class="shelf-logout" hidden>باہر نکلیں</button>
 </header>
 <main id="shelf">
   <p class="shelf-intro">ہر کتاب کا مسودہ یہاں پڑھا جا سکتا ہے۔ کسی بھی عبارت کو منتخب کر کے اسے نمایاں کریں، حاشیہ لکھیں یا تبدیلی کی ہدایت لکھیں، اور نوٹس ایکسپورٹ کر کے بھیجیں۔</p>
@@ -69,5 +73,6 @@ body.gate-locked > *:not(#gate-overlay):not(#gate-logout) { display: none !impor
   <p><a href="https://imranaslam.pk/ur/books.html">ایڈ سٹور</a></p>
 </footer>
 <script src="gate.js"></script>
+<script src="shelf.js"></script>
 </body>
 </html>

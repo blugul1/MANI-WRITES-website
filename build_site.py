@@ -401,6 +401,7 @@ ANNOTATION_UI = '''
     <h2>اس کتاب کے نوٹس <span id="notes-count"></span></h2>
     <div class="notes-panel-actions">
       <button type="button" id="export-notes-panel">تمام نوٹس ایکسپورٹ کریں</button>
+      <button type="button" id="notes-panel-close-text">بند کریں</button>
       <button type="button" id="notes-panel-close" aria-label="بند کریں">✕</button>
     </div>
   </div>
@@ -444,6 +445,9 @@ body.gate-locked > *:not(#gate-overlay):not(#gate-logout) { display: none !impor
 .gate-hint { color: #7A8A7D; font-size: 0.85rem; margin: 16px 0 0; }
 #gate-logout { position: fixed; top: 12px; inset-inline-start: 12px; z-index: 900; padding: 6px 12px; font-family: inherit; font-size: 0.85rem; color: #33503F; background: #FFFDF8; border: 1px solid #A8C5A0; border-radius: 999px; cursor: pointer; box-shadow: 0 2px 8px rgba(51, 80, 63, 0.10); }
 #gate-logout[hidden] { display: none; }
+/* v3: گیٹ کا "باہر نکلیں" بٹن ہر جگہ چھپا دیا گیا (gate.js کو ہاتھ نہیں لگایا)؛
+   لاگ آؤٹ صرف شیلف کے ہیڈر سے ہوتا ہے (shelf.js)، تصدیق پوچھ کر۔ */
+#gate-logout { display: none !important; }
 </style>
 '''
 
@@ -621,6 +625,263 @@ GATE_JS = r'''/* مانی رائیٹس لاگ ان گیٹ: مشترکہ لاگ �
 })();
 '''
 
+# ---------------------------------------------------------------- flip pagination (build-time)
+# The flip reader shows fixed pages, so chapters are paginated here at build
+# time (about PAGE_WORDS words per Nastaliq page). Splits keep data-pid so
+# annotations still attach to paragraphs; split fragments share the pid.
+PAGE_WORDS = 70
+
+def _block_words(block):
+    return wc(re.sub(r'<[^>]+>', ' ', block))
+
+def _split_html_words(inner):
+    """Split inner HTML into word chunks; tags stay attached to a word.
+    Joining the chunks rebuilds the inner HTML."""
+    chunks = []
+    pending = ''
+    for tok in re.split(r'(<[^>]+>)', inner):
+        if not tok:
+            continue
+        if tok.startswith('<'):
+            pending += tok
+            continue
+        for b in re.split(r'(\s+)', tok):
+            if not b:
+                continue
+            if b.isspace():
+                if chunks:
+                    chunks[-1] += b
+                else:
+                    pending += b
+            else:
+                chunks.append(pending + b)
+                pending = ''
+    if pending:
+        if chunks:
+            chunks[-1] += pending
+        else:
+            chunks.append(pending)
+    return chunks
+
+def _split_para_block(block):
+    """Split a <p>/<blockquote> block into word chunks.
+    Returns (tag, pid, chunks) or None if the block is not splittable."""
+    m = re.match(r'^<(p|blockquote) data-pid="([^"]+)"[^>]*>(.*)</\1>$', block, re.S)
+    if not m:
+        return None
+    chunks = _split_html_words(m.group(3))
+    if len(chunks) < 2:
+        return None
+    return (m.group(1), m.group(2), chunks)
+
+def _split_storybox(block):
+    """Split a storybox into its inner <p> pieces. Returns (pid, [p-html]) or None."""
+    m = re.match(r'^<div class="storybox" data-pid="([^"]+)">(.*)</div>$', block, re.S)
+    if not m:
+        return None
+    paras = re.findall(r'<p>.*?</p>', m.group(2), re.S)
+    if not paras:
+        return None
+    return (m.group(1), paras)
+
+def _split_list(block):
+    """Split a <ul>/<ol> into its <li> items. Returns (tag, [li-html]) or None."""
+    m = re.match(r'^<(ul|ol)>(.*)</\1>$', block, re.S)
+    if not m:
+        return None
+    items = re.findall(r'<li data-pid="[^"]+">.*?</li>', m.group(2), re.S)
+    if not items:
+        return None
+    return (m.group(1), items)
+
+def paginate_unit(unit):
+    """Split one unit's blocks into pages; returns a list of block-lists."""
+    pages = []
+    cur = []
+    cur_words = [0]
+
+    def push_page():
+        nonlocal cur
+        # orphan rule: a heading alone at the bottom moves to the next page
+        carry = []
+        while len(cur) > 1 and cur[-1].startswith('<h'):
+            carry.insert(0, cur.pop())
+        if cur:
+            pages.append(cur)
+        cur = carry
+        cur_words[0] = sum(_block_words(b) for b in carry)
+
+    def add_block(block, words):
+        if cur_words[0] + words > PAGE_WORDS and cur:
+            push_page()
+        cur.append(block)
+        cur_words[0] += words
+
+    def add_word_fragments(tag, pid, chunks):
+        i = 0
+        first = True
+        while i < len(chunks):
+            room = PAGE_WORDS - cur_words[0]
+            if room <= 0:
+                push_page()
+                room = PAGE_WORDS
+            take = chunks[i:i + room]
+            i += len(take)
+            cls = '' if first else ' class="cont"'
+            cur.append(f'<{tag} data-pid="{pid}"{cls}>' + ''.join(take).strip() + f'</{tag}>')
+            cur_words[0] += len(take)
+            first = False
+            if i < len(chunks):
+                push_page()
+
+    head = []
+    if unit.get('part'):
+        head.append(f'<div class="part-divider" aria-hidden="true">{FLOWER_SVG}<span>{esc(unit["part"])}</span>{FLOWER_SVG}</div>')
+    head.append(f'<div class="page-unit-head">{FLOWER_SVG}<h2>{esc(unit["heading"])}</h2>{FLOWER_SVG}</div>')
+    cur.extend(head)
+    cur_words[0] += sum(_block_words(b) for b in head)
+
+    for block in unit['blocks']:
+        w = _block_words(block)
+        if block.startswith('<h') or block.startswith('<hr') or block.startswith('<div class="table-wrap"'):
+            add_block(block, w)
+            continue
+        sp = _split_para_block(block)
+        if sp:
+            tag, pid, chunks = sp
+            if cur_words[0] + len(chunks) <= PAGE_WORDS:
+                add_block(block, len(chunks))
+            else:
+                add_word_fragments(tag, pid, chunks)
+            continue
+        sb = _split_storybox(block)
+        if sb:
+            pid, paras = sb
+            pw = sum(_block_words(p) for p in paras)
+            if cur_words[0] + pw <= PAGE_WORDS:
+                add_block(block, pw)
+            else:
+                # split the box across pages by its inner paragraphs; a single
+                # over-long paragraph splits by words. Continuation fragments
+                # carry class "cont" so the box reads as one continuous box.
+                box_first = True
+                for p in paras:
+                    m2 = re.match(r'^<p>(.*)</p>$', p, re.S)
+                    chunks = _split_html_words(m2.group(1)) if m2 else [p]
+                    if not chunks:
+                        continue
+                    i = 0
+                    para_first = True
+                    while i < len(chunks):
+                        room = PAGE_WORDS - cur_words[0]
+                        if room <= 0:
+                            push_page()
+                            room = PAGE_WORDS
+                        take = chunks[i:i + room]
+                        i += len(take)
+                        box_cls = 'storybox' if box_first else 'storybox cont'
+                        p_cls = '' if para_first else ' class="cont"'
+                        cur.append(f'<div class="{box_cls}" data-pid="{pid}"><p{p_cls}>' + ''.join(take).strip() + '</p></div>')
+                        cur_words[0] += len(take)
+                        box_first = False
+                        para_first = False
+                        if i < len(chunks):
+                            push_page()
+            continue
+        li = _split_list(block)
+        if li:
+            tag, items = li
+            iw = [_block_words(it) for it in items]
+            if cur_words[0] + sum(iw) <= PAGE_WORDS:
+                add_block(block, sum(iw))
+            else:
+                j = 0
+                while j < len(items):
+                    room = PAGE_WORDS - cur_words[0]
+                    if room <= 0:
+                        push_page()
+                        room = PAGE_WORDS
+                    take = []
+                    tw = 0
+                    while j < len(items) and tw + iw[j] <= room:
+                        take.append(items[j])
+                        tw += iw[j]
+                        j += 1
+                    if not take:
+                        # one item longer than a page: split it by words;
+                        # value="N" keeps the original numbering across pages
+                        it = items[j]
+                        m3 = re.match(r'^<li data-pid="([^"]+)">(.*)</li>$', it, re.S)
+                        pid3 = m3.group(1) if m3 else ''
+                        inner3 = m3.group(2) if m3 else it
+                        chunks3 = _split_html_words(inner3)
+                        k = 0
+                        first3 = True
+                        while k < len(chunks3):
+                            room2 = PAGE_WORDS - cur_words[0]
+                            if room2 <= 0:
+                                push_page()
+                                room2 = PAGE_WORDS
+                            tk = chunks3[k:k + room2]
+                            k += len(tk)
+                            cls3 = '' if first3 else ' class="cont"'
+                            frag = f'<li data-pid="{pid3}" value="{j + 1}"{cls3}>' + ''.join(tk).strip() + '</li>'
+                            cur.append(f'<{tag}>' + frag + f'</{tag}>')
+                            cur_words[0] += len(tk)
+                            first3 = False
+                            if k < len(chunks3):
+                                push_page()
+                        j += 1
+                        continue
+                    # number the items explicitly so numbering survives page splits
+                    numbered = []
+                    for t_i, it in enumerate(take):
+                        idx = j - len(take) + t_i  # 0-based original index
+                        numbered.append(re.sub(r'^<li ', f'<li value="{idx + 1}" ', it, count=1))
+                    cur.append(f'<{tag}>' + ''.join(numbered) + f'</{tag}>')
+                    cur_words[0] += tw
+                    if j < len(items):
+                        push_page()
+            continue
+        # anything else: atomic
+        add_block(block, w)
+    if cur:
+        push_page()
+    return pages
+
+def paginate_book(book):
+    """Return (pages_html, toc_page): flip-page divs in order (cover first,
+    end page last) and a map of unit id -> its first page index (0-based)."""
+    pages = []
+    toc_page = {}
+    cover_sub = f'<p class="cover-sub">{esc(book["subtitle"])}</p>' if book.get('subtitle') else ''
+    pages.append(
+        '<div class="flip-page cover" data-unit="cover" data-unit-title="سرورق">'
+        '<p class="cover-kicker">مانی رائیٹس</p>'
+        f'{BUTTERFLY_SVG}'
+        f'<h2>{esc(book["title"])}</h2>'
+        f'{cover_sub}'
+        f'<div class="cover-author">{esc(book.get("author", "عمران اسلم"))}</div>'
+        f'<p>{ur(len(book["units"]))} حصے · {ur(book["words"])} الفاظ</p>'
+        '</div>'
+    )
+    for u in book['units']:
+        toc_page[u['id']] = len(pages)
+        unit_pages = paginate_unit(u)
+        for pi, blocks in enumerate(unit_pages):
+            attrs = f'data-unit="{u["id"]}" data-unit-title="{esc(u["heading"])}"'
+            if pi == 0:
+                attrs += f' id="{u["id"]}"'
+            pages.append(f'<div class="flip-page" {attrs}>' + '\n'.join(blocks) + '</div>')
+    pages.append(
+        '<div class="flip-page endpage" data-unit="end" data-unit-title="اختتام">'
+        f'{BUTTERFLY_SVG}'
+        '<h3>کتاب مکمل ہوئی۔</h3>'
+        '<p><a href="index.html">شیلف پر واپس</a></p>'
+        '</div>'
+    )
+    return pages, toc_page
+
 def reader_page(book):
     """book: dict with slug, title, subtitle, author, words, units, dir, lang, reader_file."""
     slug = book['slug']
@@ -628,35 +889,17 @@ def reader_page(book):
     is_en = book.get('dir') == 'ltr'
     body_dir = 'ltr' if is_en else 'rtl'
     body_lang = 'en' if is_en else 'ur'
-    # table of contents (with part group labels)
+    pages, toc_page = paginate_book(book)
+    # table of contents (with part group labels); each link jumps to its page
     toc = []
     cur_part = None
     for u in units:
         if u['part'] and u['part'] != cur_part:
             cur_part = u['part']
             toc.append(f'<li class="toc-part">{esc(cur_part)}</li>')
-        toc.append(f'<li><a href="#{u["id"]}">{esc(u["heading"])}</a></li>')
+        toc.append(f'<li><a href="#{u["id"]}" data-page="{toc_page[u["id"]]}">{esc(u["heading"])}</a></li>')
     toc_html = '<nav class="toc" aria-label="فہرست"><h2>فہرست</h2><ol>' + ''.join(toc) + '</ol></nav>'
-    # sections
-    sections = []
-    for idx, u in enumerate(units):
-        part_html = ''
-        if u['part']:
-            part_html = (f'<div class="part-divider" aria-hidden="true">{FLOWER_SVG}'
-                         f'<span>{esc(u["part"])}</span>{FLOWER_SVG}</div>')
-        prev_link = f'<a class="reader-nav-link" href="#{units[idx-1]["id"]}">← پچھلا: {esc(units[idx-1]["heading"])}</a>' if idx > 0 else ''
-        next_link = f'<a class="reader-nav-link" href="#{units[idx+1]["id"]}">اگلا: {esc(units[idx+1]["heading"])} →</a>' if idx < len(units) - 1 else ''
-        nav_html = f'<nav class="reader-nav">{prev_link}{next_link}</nav>' if (prev_link or next_link) else ''
-        blocks = '\n'.join(u['blocks'])
-        sections.append(
-            f'<section class="unit" id="{u["id"]}">'
-            f'{part_html}'
-            f'<div class="unit-heading">{FLOWER_SVG}<h2>{esc(u["heading"])}</h2>{FLOWER_SVG}</div>'
-            f'{blocks}'
-            f'{nav_html}'
-            f'</section>'
-        )
-    body_html = ('\n' + wave_divider() + '\n').join(sections)
+    pages_html = '\n'.join(pages)
     subtitle_html = f'<p class="book-subtitle">{esc(book["subtitle"])}</p>' if book.get('subtitle') else ''
     price_html = ''
     if book.get('price'):
@@ -671,6 +914,7 @@ def reader_page(book):
 <title>{esc(book['title'])} | مانی رائیٹس</title>
 {FONT_LINK}
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="reader.css">
 {GATE_CSS}
 </head>
 <body class="reader-page gate-locked" data-book-slug="{esc(slug)}" data-book-title="{esc(book['title'])}">
@@ -687,6 +931,7 @@ def reader_page(book):
   <div class="reader-toolbar">
     <button type="button" id="font-smaller" aria-label="خط چھوٹا کریں">ا-</button>
     <button type="button" id="font-bigger" aria-label="خط بڑا کریں">ا+</button>
+    <button type="button" id="sound-toggle">آواز: آن</button>
     <button type="button" id="notes-toggle">نوٹس</button>
     <button type="button" id="export-notes">ایکسپورٹ</button>
     <a class="tool-link" href="index.html">شیلف پر واپس</a>
@@ -694,17 +939,21 @@ def reader_page(book):
 </header>
 <main class="reader-main">
   {toc_html}
-  <div class="reader-body{' en' if is_en else ''}" lang="{body_lang}" dir="{body_dir}">
-{body_html}
-  </div>
-  <div class="reader-end">
-    {BUTTERFLY_SVG}
-    <p>کتاب مکمل ہوئی۔</p>
-    <a class="btn btn-read" href="index.html">شیلف پر واپس</a>
+  <div id="book-stage">
+    <div class="book{' en' if is_en else ''}" id="book" data-dir="{body_dir}" lang="{body_lang}" dir="{body_dir}">
+{pages_html}
+    </div>
+    <div class="rd-controls">
+      <button class="rd-btn" id="prevBtn" type="button">پچھلا</button>
+      <div class="rd-dots" id="dots" role="tablist" aria-label="صفحات"></div>
+      <button class="rd-btn" id="nextBtn" type="button">اگلا</button>
+      <span class="rd-count" id="count"></span>
+    </div>
   </div>
 </main>
 {ANNOTATION_UI}
 <script src="gate.js"></script>
+<script src="sound.js"></script>
 <script src="reader.js"></script>
 <script src="annotations.js"></script>
 </body>
@@ -917,6 +1166,7 @@ def build_index(books):
     <a href="#log">مسودوں کا لاگ</a>
     <a href="#store">سٹور</a>
   </nav>
+  <button type="button" id="shelf-logout" class="shelf-logout" hidden>باہر نکلیں</button>
 </header>
 <main id="shelf">
   <p class="shelf-intro">ہر کتاب کا مسودہ یہاں پڑھا جا سکتا ہے۔ کسی بھی عبارت کو منتخب کر کے اسے نمایاں کریں، حاشیہ لکھیں یا تبدیلی کی ہدایت لکھیں، اور نوٹس ایکسپورٹ کر کے بھیجیں۔</p>
@@ -945,6 +1195,7 @@ def build_index(books):
   <p><a href="{STORE_URL}">ایڈ سٹور</a></p>
 </footer>
 <script src="gate.js"></script>
+<script src="shelf.js"></script>
 </body>
 </html>
 '''
@@ -988,7 +1239,8 @@ def main():
     # em-dash check on UI text (index + static assets; reader pages may carry
     # the manuscripts' own em-dashes, counted per book below)
     em_problems = []
-    for fname in ('index.html', 'style.css', 'reader.js', 'annotations.js', 'gate.js'):
+    for fname in ('index.html', 'style.css', 'reader.css', 'reader.js', 'sound.js', 'shelf.js',
+                  'annotations.js', 'gate.js'):
         p = os.path.join(OUT, fname)
         if os.path.exists(p) and '—' in open(p, encoding='utf-8').read():
             em_problems.append(fname)

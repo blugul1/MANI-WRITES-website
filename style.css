@@ -50,6 +50,12 @@ h1, h2, h3 { line-height: 1.9; }
   border-bottom: 2px solid var(--sea); padding-bottom: 0.2rem;
 }
 .site-nav a:hover { color: var(--sea); }
+.shelf-logout {
+  margin-top: 1rem; background: transparent; color: #fff;
+  border: 1px solid #BFE3D2; border-radius: 999px; padding: 0.15rem 1.1rem;
+  font-family: inherit; font-size: 0.9rem; cursor: pointer; line-height: 2;
+}
+.shelf-logout:hover { background: rgba(255, 255, 255, 0.12); }
 main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
 .shelf-intro {
   background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
@@ -327,4 +333,22 @@ mark.hl-flash { outline: 3px solid var(--sage-deep); outline-offset: 2px; }
   .reader-body { padding: 1rem 1.1rem; font-size: 19px; }
   .book-grid { grid-template-columns: 1fr; }
   .garden-header h1 { font-size: 1.7rem; }
+}
+
+/* ---------- نوٹس پینل: کتاب کے برابر بیٹھے، اسے نہ ڈھانپے ---------- */
+/* چوڑی سکرین: پینل کھلتے ہی کتاب کا حصہ دائیں سرک جاتا ہے، دونوں
+   ساتھ ساتھ مکمل پڑھنے کے قابل رہتے ہیں۔ */
+@media (min-width: 1000px) {
+  body.notes-open .reader-main {
+    margin-left: 400px; margin-right: 20px;
+    max-width: calc(100vw - 440px);
+  }
+  body.notes-open .garden-header { margin-left: 400px; }
+  body.notes-open .reader-progress { left: 400px; }
+  body.notes-open .notes-panel { width: 380px; }
+}
+/* تنگ سکرین: پینل اوپر آتا ہے، مگر بند کرنے کا بٹن صاف نظر آتا ہے
+   اور بند کرتے ہی کتاب پوری واپس مل جاتی ہے۔ */
+@media (max-width: 999px) {
+  body.notes-open .notes-panel { width: min(92vw, 380px); }
 }

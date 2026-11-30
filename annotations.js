@@ -7,7 +7,10 @@
   var bodyEl = document.body;
   var SLUG = bodyEl.getAttribute('data-book-slug') || '';
   var BOOK_TITLE = bodyEl.getAttribute('data-book-title') || '';
-  var readerBody = document.querySelector('.reader-body');
+  /* ورق پلٹنے والے ریڈر میں متن #book کے صفحات میں ہوتا ہے (کلون شدہ)؛
+     پرانے سکرول والے ریڈر میں .reader-body میں۔ دونوں چلتے ہیں۔ */
+  var bookEl = document.getElementById('book');
+  var readerBody = bookEl || document.querySelector('.reader-body');
   var toolbar = document.getElementById('note-toolbar');
   var dialog = document.getElementById('note-dialog');
   var panel = document.getElementById('notes-panel');
@@ -33,10 +36,9 @@
     setTimeout(function () { toastEl.hidden = true; }, 2200);
   }
   function chapterOf(el) {
-    var sec = el.closest('section.unit');
-    if (!sec) return { id: '', title: '' };
-    var h = sec.querySelector('h2');
-    return { id: sec.id, title: h ? h.textContent.trim() : '' };
+    var pg = el.closest('[data-unit]');
+    if (!pg) return { id: '', title: '' };
+    return { id: pg.getAttribute('data-unit') || '', title: pg.getAttribute('data-unit-title') || '' };
   }
 
   /* --- انتخاب کو نشان زد کرنا --- */
@@ -115,9 +117,10 @@
     if (!toolbar) return;
     var rect = sel.range.getBoundingClientRect();
     toolbar.hidden = false;
-    var top = window.scrollY + rect.top - toolbar.offsetHeight - 8;
-    var left = window.scrollX + Math.min(Math.max(rect.left, 8), window.innerWidth - toolbar.offsetWidth - 8);
-    toolbar.style.top = Math.max(window.scrollY + 8, top) + 'px';
+    /* ٹول بار position:fixed ہے، اس لیے viewport کے حساب سے رکھیں */
+    var top = rect.top - toolbar.offsetHeight - 8;
+    var left = Math.min(Math.max(rect.left, 8), window.innerWidth - toolbar.offsetWidth - 8);
+    toolbar.style.top = Math.max(8, top) + 'px';
     toolbar.style.left = left + 'px';
   }
   document.addEventListener('mouseup', function () {
@@ -238,13 +241,20 @@
     var del = e.target.closest('button[data-del]');
     if (jump) {
       var id = jump.getAttribute('data-jump');
-      var mark = document.querySelector('mark[data-note-id="' + id + '"]');
-      if (mark) {
-        mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        mark.classList.add('hl-flash');
-        setTimeout(function () { mark.classList.remove('hl-flash'); }, 2000);
-      } else {
-        toast('یہ عبارت اس صفحے پر نہیں ملی');
+      var note = load().filter(function (x) { return x.id === id; })[0];
+      var done = false;
+      if (window.__mwReader && window.__mwReader.goToNote) {
+        done = window.__mwReader.goToNote(id, note ? note.pid : '');
+      }
+      if (!done) {
+        var mark = document.querySelector('mark[data-note-id="' + id + '"]');
+        if (mark) {
+          mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          mark.classList.add('hl-flash');
+          setTimeout(function () { mark.classList.remove('hl-flash'); }, 2000);
+        } else {
+          toast('یہ عبارت اس صفحے پر نہیں ملی');
+        }
       }
     }
     if (del) {
@@ -263,10 +273,19 @@
   var toggle = document.getElementById('notes-toggle');
   if (toggle) toggle.addEventListener('click', function () {
     panel.hidden = !panel.hidden;
+    document.body.classList.toggle('notes-open', !panel.hidden);
     if (!panel.hidden) renderPanel();
   });
+  function closePanel() {
+    if (panel) panel.hidden = true;
+    document.body.classList.remove('notes-open');
+  }
   var closeBtn = document.getElementById('notes-panel-close');
-  if (closeBtn) closeBtn.addEventListener('click', function () { panel.hidden = true; });
+  if (closeBtn) closeBtn.addEventListener('click', closePanel);
+  var closeTextBtn = document.getElementById('notes-panel-close-text');
+  if (closeTextBtn) closeTextBtn.addEventListener('click', closePanel);
+  /* ورق پلٹتے ہی انتخاب ختم، ٹول بار چھپائیں */
+  window.addEventListener('mw-flip', function () { hideToolbar(); });
   var clearBtn = document.getElementById('notes-clear-book');
   if (clearBtn) clearBtn.addEventListener('click', function () {
     if (!confirm('اس کتاب کے تمام نوٹس حذف کر دیے جائیں؟')) return;
@@ -317,22 +336,44 @@
   if (exp2) exp2.addEventListener('click', exportNotes);
 
   /* --- محفوظ شدہ نوٹس واپس لگائیں --- */
+  function markNoteIn(container, note) {
+    if (!container) return false;
+    var range = findTextRange(container, note.quote);
+    if (!range) return false;
+    wrapRange(range, 'hl-' + note.type, note.id);
+    return true;
+  }
+  function restoreOne(note) {
+    /* پہلے سے نشان زد ہے تو دوبارہ نہ لپیٹیں (دہرے نشان سے بچاؤ) */
+    if (document.querySelector('mark[data-note-id="' + note.id + '"]')) return;
+    /* صفحہ دو ٹکڑوں میں بٹا ہو تو دونوں میں ڈھونڈیں */
+    if (note.pid) {
+      var holders = document.querySelectorAll('[data-pid="' + note.pid + '"]');
+      for (var i = 0; i < holders.length; i++) {
+        if (markNoteIn(holders[i], note)) return;
+      }
+    }
+    if (note.chapterId) {
+      var unitPages = document.querySelectorAll('[data-unit="' + note.chapterId + '"]');
+      for (var j = 0; j < unitPages.length; j++) {
+        if (markNoteIn(unitPages[j], note)) return;
+      }
+    }
+    if (readerBody) markNoteIn(readerBody, note);
+  }
   function restore() {
     var notes = load().filter(function (x) { return x.book === SLUG; });
-    notes.forEach(function (note) {
-      var container = null;
-      if (note.pid) {
-        container = document.querySelector('[data-pid="' + note.pid + '"]');
-      }
-      if (!container && note.chapterId) {
-        container = document.getElementById(note.chapterId);
-      }
-      if (!container) container = readerBody;
-      var range = findTextRange(container, note.quote);
-      if (!range) return;
-      wrapRange(range, 'hl-' + note.type, note.id);
-    });
+    notes.forEach(restoreOne);
     renderPanel();
   }
+  /* موبائل میں ورق پلٹنے پر نیا صفحہ کلون ہوتا ہے: اس کے نوٹس دوبارہ لگائیں */
+  function reapply(root) {
+    var notes = load().filter(function (x) { return x.book === SLUG; });
+    notes.forEach(function (note) {
+      if (document.querySelector('mark[data-note-id="' + note.id + '"]')) return;
+      markNoteIn(root, note);
+    });
+  }
+  window.__mwNotes = { reapply: reapply, reapplyAll: restore };
   restore();
 })();
