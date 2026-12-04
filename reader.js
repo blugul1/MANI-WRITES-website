@@ -156,11 +156,56 @@
   }
 
   /* ---------- پلٹنا ---------- */
-  function finishFlip(fn) {
+  /* اختتام اصل transition کے ختم ہونے پر ہو، مقررہ گھڑی پر نہیں:
+     مقررہ 1000ms پر پتا ہٹانے سے پلٹا ہوا صفحہ پہلے غائب ہوتا تھا
+     اور پرانا صفحہ لمحے بھر واپس نظر آتا تھا۔ */
+  function leafCos(leaf) {
+    var m = window.getComputedStyle(leaf).transform;
+    if (m && m.indexOf('matrix3d') === 0) {
+      return parseFloat(m.slice(9, -1).split(',')[0]);
+    }
+    return 1;
+  }
+  function finishFlip(leaf, toFlipped, fn) {
     if (RM) { fn(); return; }
     var done = false;
     function doneOnce() { if (!done) { done = true; fn(); } }
-    setTimeout(doneOnce, 1000);
+    function settled() {
+      var c = leafCos(leaf);
+      return toFlipped ? c <= -0.9995 : c >= 0.9995;
+    }
+    /* تکمیل پتّے کی اصل حالت سے ہو: جب تک زاویہ آخری حالت پر نہ پہنچے،
+       انتظار کریں۔ مقررہ گھڑی صرف آخری سہارا ہے (چھپا ہوا ٹیب وغیرہ)۔ */
+    var settledFrames = 0;
+    function tick() {
+      if (done) return;
+      if (settled()) {
+        settledFrames++;
+        if (settledFrames >= 2) { doneOnce(); return; }
+      } else {
+        settledFrames = 0;
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    leaf.addEventListener('transitionend', function (e) {
+      if (e.target === leaf && e.propertyName === 'transform' && settled()) doneOnce();
+    });
+    setTimeout(doneOnce, 3000);
+  }
+
+  /* پتّا 90 درجے سے گزرے تو نیچے والا صفحہ بدلیں (اس لمحے پتّا
+     کنارے پر کھڑا ہوتا ہے، تبدیلی نظر نہیں آتی) */
+  function swapBeneathAtCrossing(leaf, swap) {
+    var swapped = false;
+    function once() { if (!swapped) { swapped = true; swap(); } }
+    function tick() {
+      if (swapped) return;
+      if (leafCos(leaf) >= -0.02) { once(); return; }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    return once;
   }
 
   function next() {
@@ -169,23 +214,26 @@
       if (page >= total - 1) return;
       playFlipSound();
       flipping = true;
+      var oldPage = page;
+      page++;
+      /* نیا صفحہ پہلے نیچے رکھیں: پتّا پلٹتے ہوئے اسی کو ظاہر کرے گا،
+         پرانا صفحہ واپس نہیں آئے گا */
+      renderSinglePage();
       var leaf = document.createElement('div');
       leaf.className = 'leaf';
       leaf.style.zIndex = '10';
       var f1 = document.createElement('div');
       f1.className = 'face front';
-      f1.appendChild(pages[page].cloneNode(true));
+      f1.appendChild(pages[oldPage].cloneNode(true));
       var b1 = document.createElement('div');
       b1.className = 'face back';
-      b1.appendChild(pages[page + 1].cloneNode(true));
+      b1.appendChild(pages[page].cloneNode(true));
       leaf.appendChild(f1);
       leaf.appendChild(b1);
       book.appendChild(leaf);
       void leaf.offsetWidth;
       leaf.classList.add('flipped');
-      finishFlip(function () {
-        page++;
-        renderSinglePage();
+      finishFlip(leaf, true, function () {
         leaf.remove();
         flipping = false;
         updateControls();
@@ -198,7 +246,7 @@
       var lf = leaves[spread];
       setLeafZ(lf, totalSpreads() + 10);
       lf.classList.add('flipped');
-      finishFlip(function () {
+      finishFlip(lf, true, function () {
         spread++;
         setLeafZ(lf, spread);
         flipping = false;
@@ -214,23 +262,25 @@
       if (page <= 0) return;
       playFlipSound();
       flipping = true;
+      var oldPage = page;
+      page--;
       var leaf = document.createElement('div');
       leaf.className = 'leaf flipped';
       leaf.style.zIndex = '10';
       var f1 = document.createElement('div');
       f1.className = 'face front';
-      f1.appendChild(pages[page - 1].cloneNode(true));
+      f1.appendChild(pages[page].cloneNode(true));
       var b1 = document.createElement('div');
       b1.className = 'face back';
-      b1.appendChild(pages[page].cloneNode(true));
+      b1.appendChild(pages[oldPage].cloneNode(true));
       leaf.appendChild(f1);
       leaf.appendChild(b1);
       book.appendChild(leaf);
       void leaf.offsetWidth;
       leaf.classList.remove('flipped');
-      finishFlip(function () {
-        page--;
-        renderSinglePage();
+      var swapBeneath = swapBeneathAtCrossing(leaf, renderSinglePage);
+      finishFlip(leaf, false, function () {
+        swapBeneath();
         leaf.remove();
         flipping = false;
         updateControls();
@@ -244,7 +294,7 @@
       var lf = leaves[spread];
       setLeafZ(lf, totalSpreads() + 10);
       lf.classList.remove('flipped');
-      finishFlip(function () {
+      finishFlip(lf, false, function () {
         setLeafZ(lf, totalSpreads() - spread);
         flipping = false;
         updateControls();
