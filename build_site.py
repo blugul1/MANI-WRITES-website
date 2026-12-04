@@ -341,7 +341,20 @@ BIZ_TITLES = {
 
 BOOK4_ORDER = ['tamheed', 'bab1', 'bab2', 'bab3', 'bab4', 'bab5', 'bab6',
                'bab7', 'bab8', 'ikhtitam', 'appendix']
-# bab1a/bab1b in the same folder are translation-split duplicates of bab1; excluded.
+# Book 4 settled source (4 Dec 2026): joint-voice text staged in
+# book04/sections-v3 (tamheed + 8 babs + ikhtitam from the joint voice pass,
+# appendix from appendix-print.md) = 30,394 words.
+
+# Author colour themes (Imran, 4 Dec 2026): Imran solo -> AIDE scheme,
+# Ammara sole -> Islah scheme, joint -> muted mix. All colours muted.
+AMMARA_SOLE = {22, 23, 24, 25}
+JOINT_BOOKS = {4, 11, 12, 13, 15, 19, 43, 45, 48, 52, 53, 54, 55}
+def theme_for(n):
+    if n in AMMARA_SOLE:
+        return 'islah'
+    if n in JOINT_BOOKS:
+        return 'mix'
+    return 'aide'
 
 BOOK5_ORDER = ['v1-tamheed', 'v1-bab1a', 'v1-bab1b', 'v1-bab1c',
                'v1-bab2a', 'v1-bab2b', 'v1-bab2c',
@@ -371,7 +384,7 @@ LOG_ENTRIES = [
     ('سگھڑ', '۱ دسمبر ۲۰۲۶', 'مسودہ فائنل', '۳۷٬۸۰۵ الفاظ'),
     ('عورت کا سگھڑاپا: تاریخ', '۲۸ نومبر ۲۰۲۶', 'مسودہ فائنل', '۳۳٬۳۱۳ الفاظ (متن)'),
     ('بزنس بکس (۱۰ کتب)', '۲۹ نومبر ۲۰۲۶', 'نظر ثانی مکمل', '۲۸۱٬۵۱۴ الفاظ'),
-    ('۵۵ کتابوں کا پروگرام', '۱۲ نومبر ۲۰۲۶', 'پروگرام مکمل', 'ایڈ پبلشڈ'),
+    ('۵۵ کتابوں کا پروگرام', '۴ دسمبر ۲۰۲۶', 'آواز پاس مکمل، حتمی صورت', 'ایڈ پبلشڈ'),
     ('اکبریاں', '۱۴ نومبر ۲۰۲۶', 'مسودہ جزوی (تمہید + ۲ باب)', '۴٬۱۸۸ الفاظ'),
 ]
 
@@ -917,7 +930,7 @@ def reader_page(book):
 <link rel="stylesheet" href="reader.css">
 {GATE_CSS}
 </head>
-<body class="reader-page gate-locked" data-book-slug="{esc(slug)}" data-book-title="{esc(book['title'])}">
+<body class="reader-page gate-locked theme-{book.get('theme', 'aide')}" data-book-slug="{esc(slug)}" data-book-title="{esc(book['title'])}">
 {GATE_HTML}
 <div class="reader-progress"><div id="progress-bar"></div></div>
 <header class="garden-header">
@@ -979,7 +992,7 @@ def book_card(book):
         store_btn = f'<a class="btn btn-store" href="{STORE_URL}">خریدیں</a>'
     subtitle = f'<p class="book-subtitle">{esc(book["subtitle"])}</p>' if book.get('subtitle') else ''
     note = f'<p class="card-note">{esc(book["note"])}</p>' if book.get('note') else ''
-    return (f'<article class="book-card">'
+    return (f'<article class="book-card theme-{book.get("theme", "aide")}">'
             f'<div class="book-cover"><h3>{esc(book["title"])}</h3>{subtitle}</div>'
             f'<div class="book-card-body">'
             f'<p class="book-author">{esc(book.get("author", "عمران اسلم"))}</p>'
@@ -1014,7 +1027,7 @@ def build_books():
              'words': display_words if display_words is not None else parsed['words'],
              'units': parsed['units'], 'dir': 'rtl', 'lang': 'ur',
              'category': category, 'price': price, 'price_note': price_note,
-             'store': store, 'badges': badges or [],
+             'store': store, 'badges': badges or [], 'theme': 'aide',
              'reader_file': reader_file or f'reader-{slug}.html',
              'stats': parsed['stats'], 'raw_words': parsed['words']}
         books.append(b)
@@ -1051,14 +1064,14 @@ def build_books():
         slug = MAP[n]
         c = CARD[n]
         if n == 4:
-            # Settled source: V2 section files (the old manuscript.md, 13,959w, is stale).
-            # Order: tamheed + 8 babs + ikhtitam + appendix = 20,032 words (verified).
-            parsed = parse_sections(BASE + '/books-translation-2026-11-25/book04/sections',
+            # Settled source: joint-voice sections (sections-v3), 30,394 words.
+            parsed = parse_sections(BASE + '/books-translation-2026-11-25/book04/sections-v3',
                                     BOOK4_ORDER, c['title'], slug)
-            assert parsed['words'] == 20032, f"book 4 words {parsed['words']} != 20032"
+            assert parsed['words'] == 30394, f"book 4 words {parsed['words']} != 30394"
             b = {'slug': slug, 'title': c['title'], 'subtitle': c.get('subtitle'), 'author': c['author'],
                  'words': parsed['words'], 'units': parsed['units'], 'dir': 'rtl', 'lang': 'ur',
                  'category': 'published', 'price': c['price'], 'price_note': None, 'store': True,
+                 'theme': theme_for(n), 'n': n,
                  'badges': [('badge-published', 'ایڈ پبلشڈ')],
                  'reader_file': f'reader-book-{n:02d}.html', 'stats': parsed['stats'],
                  'raw_words': parsed['words'], 'cluster': c['cluster'], 'chapters': c['chapters'],
@@ -1074,6 +1087,7 @@ def build_books():
             b = {'slug': slug, 'title': c['title'], 'subtitle': c.get('subtitle'), 'author': c['author'],
                  'words': parsed['words'], 'units': parsed['units'], 'dir': 'rtl', 'lang': 'ur',
                  'category': 'published', 'price': c['price'], 'price_note': None, 'store': True,
+                 'theme': theme_for(n), 'n': n,
                  'badges': [('badge-published', 'ایڈ پبلشڈ')],
                  'reader_file': f'reader-book-{n:02d}.html', 'stats': parsed['stats'],
                  'raw_words': parsed['words'], 'cluster': c['cluster'], 'chapters': c['chapters'],
@@ -1095,6 +1109,8 @@ def build_books():
                      badges=[('badge-published', 'ایڈ پبلشڈ')],
                      reader_file=f'reader-book-{n:02d}.html')
         b['cluster'] = c['cluster']
+        b['theme'] = theme_for(n)
+        b['n'] = n
         b['chapters'] = c['chapters']
         b['chapters_label'] = c.get('chapters_label')
         b['opening_price'] = c.get('opening_price')
@@ -1106,7 +1122,7 @@ def build_books():
 def card_meta(book):
     if book['category'] == 'published':
         label = book.get('chapters_label') or 'ابواب'
-        return f"{ur(book['chapters'])} {label} · {ur(book['words'])} الفاظ"
+        return f"کتاب {ur(book['n'])} · {ur(book['chapters'])} {label} · {ur(book['words'])} الفاظ"
     if book['slug'] == 'saghar':
         return f"تمہید + {ur(21)} ابواب + اختتام · {ur(book['words'])} الفاظ"
     if book['slug'] == 'saghar-history':
@@ -1128,16 +1144,10 @@ def build_index(books):
     business_cards = ''.join(book_card({**b, 'meta': card_meta(b)}) for b in by_cat['business'])
     business_cards += ''.join(book_card({'title': s['title'], 'note': s['note'], 'status': s['status'],
                                         'badges': [('badge-soon', s['status'])]}) for s in STATUS_CARDS['business'])
-    # published: sub-groups by cluster, ordered by first book number in the cluster
-    clusters = {}
-    for b in by_cat['published']:
-        clusters.setdefault(b['cluster'], []).append(b)
-    cluster_order = sorted(clusters, key=lambda cl: min(x['chapters'] for x in clusters[cl]) if False else
-                           min(books.index(x) for x in clusters[cl]))
-    pub_html = ''
-    for cl in cluster_order:
-        cards = ''.join(book_card({**b, 'meta': card_meta(b)}) for b in clusters[cl])
-        pub_html += subgroup_block(cl, cards)
+    # published: strict numeric order 1..55 (Imran, 4 Dec 2026)
+    pub_sorted = sorted(by_cat['published'], key=lambda b: b['n'])
+    pub_html = '<div class="book-grid">' + ''.join(
+        book_card({**b, 'meta': card_meta(b)}) for b in pub_sorted) + '</div>'
     # store table (55 books)
     rows = []
     for b in by_cat['published']:
@@ -1170,6 +1180,7 @@ def build_index(books):
 </header>
 <main id="shelf">
   <p class="shelf-intro">ہر کتاب کا مسودہ یہاں پڑھا جا سکتا ہے۔ کسی بھی عبارت کو منتخب کر کے اسے نمایاں کریں، حاشیہ لکھیں یا تبدیلی کی ہدایت لکھیں، اور نوٹس ایکسپورٹ کر کے بھیجیں۔</p>
+  <p class="theme-legend"><span class="legend-chip theme-aide">عمران اسلم</span><span class="legend-chip theme-islah">سیدہ عمارہ زیدی</span><span class="legend-chip theme-mix">مشترکہ تصنیف</span></p>
   {category_section('میریج بکس', 'شادی، گھر اور رشتوں کی کتابیں', marriage_cards)}
   {category_section('سگھڑاپا بکس', 'عورت کے سگھڑاپے کی کتابیں', saghar_cards)}
   {category_section('بزنس بکس', 'کاروبار، لین دین اور پیسے کی کتابیں', business_cards)}

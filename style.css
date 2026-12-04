@@ -354,3 +354,58 @@ mark.hl-flash { outline: 3px solid var(--sage-deep); outline-offset: 2px; }
 @media (max-width: 999px) {
   body.notes-open .notes-panel { width: min(92vw, 380px); }
 }
+
+/* ---------- مصنف رنگت (مدھم): ایڈ، اصلاح، مخلوط ---------- */
+/* عمران اسلم: ایڈ کی مدھم نیوی و سمندری رنگت */
+body.theme-aide {
+  --garden-bg: #F3F6F7; --garden-ink: #24333D; --garden-muted: #6E7F88;
+  --sage: #A7BEC9; --sage-soft: #E2EAF0; --sage-deep: #4E7285;
+  --blush: #CBD8DF; --blush-soft: #EAF0F4; --sky: #BCD3D9; --sky-soft: #E5EEF0;
+}
+body.theme-aide .garden-header {
+  background: linear-gradient(135deg, #DCE7EE 0%, #E5EEF0 55%, #EAF0F4 100%);
+}
+body.theme-aide .garden-kicker { color: #4E7285; }
+/* سیدہ عمارہ زیدی: اصلاح کی مدھم سبز و سنہری رنگت */
+body.theme-islah {
+  --garden-bg: #FBF6EC; --garden-ink: #2E4A3E; --garden-muted: #7C8A7A;
+  --sage: #BCC6A9; --sage-soft: #ECEBD9; --sage-deep: #5C7A5E;
+  --blush: #DCCCA6; --blush-soft: #F4EEDB; --sky: #CED9C5; --sky-soft: #EFF3E5;
+}
+body.theme-islah .garden-header {
+  background: linear-gradient(135deg, #ECEBD9 0%, #EFF3E5 55%, #F4EEDB 100%);
+}
+body.theme-islah .garden-kicker { color: #A98F57; }
+/* مشترکہ: دونوں کا مدھم امتزاج */
+body.theme-mix {
+  --garden-bg: #F7F4EC; --garden-ink: #2C3E3A; --garden-muted: #74827A;
+  --sage: #ACBFAF; --sage-soft: #E7ECDE; --sage-deep: #55705F;
+  --blush: #D2C7A9; --blush-soft: #F2ECDA; --sky: #C2D4CF; --sky-soft: #E9F0EB;
+}
+body.theme-mix .garden-header {
+  background: linear-gradient(135deg, #E2EAF0 0%, #E9F0EB 55%, #F2ECDA 100%);
+}
+body.theme-mix .garden-kicker { color: #7E7A52; }
+/* شیلف کارڈز */
+.book-card.theme-aide .book-cover { background: linear-gradient(135deg, #3D5468, #5E7E8C); }
+.book-card.theme-islah .book-cover { background: linear-gradient(135deg, #3E6B5C, #71836A); }
+.book-card.theme-mix .book-cover { background: linear-gradient(135deg, #3D5468 0%, #4E7268 55%, #71836A 100%); }
+.book-card.theme-islah .book-cover .book-subtitle,
+.book-card.theme-mix .book-cover .book-subtitle { color: #E7D9B4; }
+.book-card.theme-aide .btn-read { background: #5E8F84; }
+.book-card.theme-aide .btn-read:hover { background: #4E7A70; }
+.book-card.theme-islah .btn-read { background: #5C7A5E; }
+.book-card.theme-islah .btn-read:hover { background: #4C6650; }
+.book-card.theme-mix .btn-read { background: #5E8F7E; }
+.book-card.theme-mix .btn-read:hover { background: #4E7A6A; }
+.book-card.theme-islah .card-price { color: #5C7A5E; }
+.book-card.theme-mix .card-price { color: #55705F; }
+/* رنگت کی نشانی */
+.theme-legend { text-align: center; margin: 0.6rem 0 0; }
+.legend-chip {
+  display: inline-block; border-radius: 999px; padding: 0.1rem 1rem;
+  margin: 0 0.25rem; font-size: 0.85rem; color: #fff;
+}
+.legend-chip.theme-aide { background: linear-gradient(135deg, #3D5468, #5E7E8C); }
+.legend-chip.theme-islah { background: linear-gradient(135deg, #3E6B5C, #71836A); }
+.legend-chip.theme-mix { background: linear-gradient(135deg, #3D5468, #4E7268 55%, #71836A); }

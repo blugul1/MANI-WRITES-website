@@ -121,7 +121,7 @@
       "slug": "book-shadi-se-pehle-7-baatein",
       "title": "شادی سے پہلے 7 ضروری باتیں",
       "units": 12,
-      "words": 21322,
+      "words": 21325,
       "markers": 1,
       "images_dropped": 0,
       "em_dash": 269
@@ -148,10 +148,10 @@
       "slug": "book-bache-ka-ghussa",
       "title": "بچے کا غصہ، والدین کا راستہ",
       "units": 11,
-      "words": 20032,
+      "words": 30394,
       "markers": 0,
       "images_dropped": 0,
-      "em_dash": 33
+      "em_dash": 0
     },
     {
       "slug": "book-larai-ki-jarein",
@@ -219,26 +219,26 @@
     {
       "slug": "book-rishta-ki-talash",
       "title": "رشتہ کی تلاش",
-      "units": 13,
-      "words": 18493,
+      "units": 14,
+      "words": 30060,
       "markers": 0,
       "images_dropped": 0,
-      "em_dash": 2
+      "em_dash": 0
     },
     {
       "slug": "book-susral-ke-rishte",
       "title": "سسرال کے رشتے",
-      "units": 13,
-      "words": 20327,
+      "units": 14,
+      "words": 32680,
       "markers": 0,
       "images_dropped": 0,
-      "em_dash": 5
+      "em_dash": 0
     },
     {
       "slug": "book-takhir-e-shadi",
       "title": "تاخیرِ شادی",
       "units": 13,
-      "words": 19875,
+      "words": 19878,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 4
@@ -246,17 +246,17 @@
     {
       "slug": "book-alihdgi-ke-baad",
       "title": "علیحدگی کے بعد کا سفر",
-      "units": 13,
-      "words": 20180,
+      "units": 16,
+      "words": 35043,
       "markers": 0,
       "images_dropped": 0,
-      "em_dash": 1
+      "em_dash": 0
     },
     {
       "slug": "book-pehle-panch-saal",
       "title": "پہلے پانچ سال",
       "units": 13,
-      "words": 19489,
+      "words": 19492,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 6
@@ -265,7 +265,7 @@
       "slug": "book-school-ka-daur",
       "title": "سکول کا دور",
       "units": 13,
-      "words": 19587,
+      "words": 19590,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 27
@@ -274,7 +274,7 @@
       "slug": "book-noumri-ka-toofan",
       "title": "نوعمری کا طوفان",
       "units": 13,
-      "words": 19421,
+      "words": 19424,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 3
@@ -282,17 +282,17 @@
     {
       "slug": "book-beti-ki-tarbiyat",
       "title": "بیٹی کی تربیت",
-      "units": 17,
-      "words": 19908,
+      "units": 15,
+      "words": 29158,
       "markers": 0,
       "images_dropped": 0,
-      "em_dash": 1
+      "em_dash": 0
     },
     {
       "slug": "book-bete-ki-tarbiyat",
       "title": "بیٹے کی تربیت",
       "units": 13,
-      "words": 19138,
+      "words": 19141,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 1
@@ -301,7 +301,7 @@
       "slug": "book-aklota-bacha",
       "title": "اکلوتا بچہ",
       "units": 16,
-      "words": 21325,
+      "words": 21328,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 0
@@ -310,43 +310,43 @@
       "slug": "book-khatoon-e-khana",
       "title": "خاتونِ خانہ کی تدبیر",
       "units": 13,
-      "words": 18010,
+      "words": 21807,
       "markers": 0,
       "images_dropped": 0,
-      "em_dash": 2
+      "em_dash": 0
     },
     {
       "slug": "book-zehni-thakawat",
       "title": "ذہنی تھکاوٹ اور گھریلو دباؤ",
       "units": 13,
-      "words": 19307,
+      "words": 36170,
       "markers": 0,
       "images_dropped": 0,
-      "em_dash": 1
+      "em_dash": 0
     },
     {
       "slug": "book-bahar-ke-kaam",
       "title": "باہر کے کام اور خاندانی زندگی",
       "units": 13,
-      "words": 19028,
+      "words": 32153,
       "markers": 0,
       "images_dropped": 0,
-      "em_dash": 1
+      "em_dash": 0
     },
     {
       "slug": "book-bohran-ke-baad",
       "title": "بحران کے بعد کی شروعات",
-      "units": 13,
-      "words": 18904,
+      "units": 16,
+      "words": 33431,
       "markers": 0,
       "images_dropped": 0,
-      "em_dash": 2
+      "em_dash": 0
     },
     {
       "slug": "book-baat-cheet-ke-aadab",
       "title": "گھر میں بات چیت کے آداب",
       "units": 13,
-      "words": 20167,
+      "words": 20170,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 0
@@ -355,7 +355,7 @@
       "slug": "book-shukr-aur-mawaddat",
       "title": "شکرگزاری اور مودت",
       "units": 13,
-      "words": 22723,
+      "words": 22726,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 2
@@ -364,7 +364,7 @@
       "slug": "book-maazrat-aur-darguzar",
       "title": "معذرت اور درگزر",
       "units": 13,
-      "words": 25564,
+      "words": 25567,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 1
@@ -373,7 +373,7 @@
       "slug": "book-hasad-aur-mawazna",
       "title": "حسد اور موازنہ",
       "units": 13,
-      "words": 22550,
+      "words": 22553,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 4
@@ -382,7 +382,7 @@
       "slug": "book-mardana-jazbati-bojh",
       "title": "مردانہ جذباتی بوجھ",
       "units": 16,
-      "words": 22868,
+      "words": 22871,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 1
@@ -391,7 +391,7 @@
       "slug": "book-islah-zaat-ul-bain",
       "title": "اصلاحِ ذاتِ البین",
       "units": 13,
-      "words": 23963,
+      "words": 23935,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 7
@@ -400,7 +400,7 @@
       "slug": "book-screen-ki-chhaon",
       "title": "اسکرین کی گھنی چھاؤں",
       "units": 13,
-      "words": 24405,
+      "words": 24378,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 12
@@ -409,7 +409,7 @@
       "slug": "book-social-media-tawaqquaat",
       "title": "سوشل میڈیا اور ازدواجی توقعات",
       "units": 13,
-      "words": 24216,
+      "words": 24188,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 19
@@ -418,7 +418,7 @@
       "slug": "book-naujawan-18-30",
       "title": "نوجوان 18 تا 30",
       "units": 14,
-      "words": 25290,
+      "words": 25261,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 25
@@ -427,7 +427,7 @@
       "slug": "book-ghair-mulki-saqafat",
       "title": "غیر ملکی ثقافت اور اسلامی شناخت",
       "units": 13,
-      "words": 23537,
+      "words": 23507,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 10
@@ -436,7 +436,7 @@
       "slug": "book-gharelu-khurak",
       "title": "گھریلو خوراک اور صحت",
       "units": 13,
-      "words": 22360,
+      "words": 22333,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 20
@@ -498,17 +498,17 @@
     {
       "slug": "book-mahalla-o-mehman-nawazi",
       "title": "محلہ و مہمان نوازی",
-      "units": 13,
-      "words": 22622,
+      "units": 15,
+      "words": 32269,
       "markers": 0,
       "images_dropped": 0,
-      "em_dash": 21
+      "em_dash": 0
     },
     {
       "slug": "book-khasoosi-zarooriat-ke-bache",
       "title": "خصوصی ضروریات کے بچے",
       "units": 13,
-      "words": 23993,
+      "words": 23996,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 14
@@ -517,16 +517,16 @@
       "slug": "book-kafalaat-e-yateem",
       "title": "کفالتِ یتیم",
       "units": 14,
-      "words": 23059,
+      "words": 31731,
       "markers": 0,
       "images_dropped": 0,
-      "em_dash": 14
+      "em_dash": 0
     },
     {
       "slug": "book-khandani-meeras",
       "title": "خاندانی میراث",
       "units": 14,
-      "words": 23900,
+      "words": 23903,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 21
@@ -535,7 +535,7 @@
       "slug": "book-zakat-o-sadaqat",
       "title": "زکوٰۃ و صدقات",
       "units": 14,
-      "words": 23333,
+      "words": 23336,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 10
@@ -544,16 +544,16 @@
       "slug": "book-gharelu-mulazimeen",
       "title": "گھریلو ملازمین کے حقوق",
       "units": 14,
-      "words": 23138,
+      "words": 32224,
       "markers": 0,
       "images_dropped": 0,
-      "em_dash": 13
+      "em_dash": 0
     },
     {
       "slug": "book-dada-dadi",
       "title": "دادا دادی اور پوتے پوتیاں",
       "units": 14,
-      "words": 24188,
+      "words": 24191,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 10
@@ -562,7 +562,7 @@
       "slug": "book-shadi-ki-aasan-raah",
       "title": "شادی کی آسان راہ",
       "units": 14,
-      "words": 23370,
+      "words": 23373,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 12
@@ -571,7 +571,7 @@
       "slug": "book-sales-ka-funn",
       "title": "سیلز کا فن",
       "units": 14,
-      "words": 23556,
+      "words": 23559,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 10
@@ -580,16 +580,16 @@
       "slug": "book-corporate-culture",
       "title": "کارپوریٹ کلچر",
       "units": 13,
-      "words": 23512,
+      "words": 36796,
       "markers": 0,
       "images_dropped": 0,
-      "em_dash": 11
+      "em_dash": 0
     },
     {
       "slug": "book-business-qiyadat",
       "title": "بزنس قیادت",
       "units": 13,
-      "words": 23540,
+      "words": 36975,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 0
@@ -598,23 +598,23 @@
       "slug": "book-team-sazi",
       "title": "ٹیم سازی",
       "units": 13,
-      "words": 23607,
+      "words": 37564,
       "markers": 0,
       "images_dropped": 0,
-      "em_dash": 2
+      "em_dash": 0
     },
     {
       "slug": "book-customer-aur-aitemad",
       "title": "کسٹمر اور اعتماد",
       "units": 13,
-      "words": 23533,
+      "words": 31148,
       "markers": 0,
       "images_dropped": 0,
-      "em_dash": 68
+      "em_dash": 0
     }
   ],
-  "total_units": 952,
-  "total_words": 1729206,
+  "total_units": 960,
+  "total_words": 1911494,
   "business_words": 281514,
   "em_dash_ui_files": [],
   "link_problems": [],
