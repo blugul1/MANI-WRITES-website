@@ -1,0 +1,626 @@
+{
+  "books": [
+    {
+      "slug": "saghar",
+      "title": "سگھڑ",
+      "units": 24,
+      "words": 37805,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "saghar-history",
+      "title": "عورت کا سگھڑاپا: تاریخ",
+      "units": 25,
+      "words": 33862,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "biz-01",
+      "title": "لین دین، معاہدہ، معاملات",
+      "units": 18,
+      "words": 28909,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "biz-02",
+      "title": "دستخط سے پہلے",
+      "units": 16,
+      "words": 28274,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "biz-03",
+      "title": "چھوٹا آغاز: ریڑھی سے دکان، گھر سے مارکیٹ",
+      "units": 16,
+      "words": 29426,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "biz-04",
+      "title": "دکان کا پیسہ",
+      "units": 16,
+      "words": 28301,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "biz-05",
+      "title": "مال بنانا، مال بچانا",
+      "units": 16,
+      "words": 27755,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "biz-06",
+      "title": "زمین خریدنا",
+      "units": 16,
+      "words": 28111,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "biz-07",
+      "title": "زمین ہاتھ میں",
+      "units": 16,
+      "words": 28840,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "biz-08",
+      "title": "پردیس",
+      "units": 16,
+      "words": 29356,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "biz-09",
+      "title": "ڈوبنا اور اٹھنا",
+      "units": 16,
+      "words": 26187,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "biz-10",
+      "title": "دکان اور ڈیجیٹل دنیا",
+      "units": 16,
+      "words": 26355,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "akbariyan",
+      "title": "اکبریاں",
+      "units": 3,
+      "words": 4188,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 83
+    },
+    {
+      "slug": "book-shadi-se-pehle-7-baatein",
+      "title": "شادی سے پہلے 7 ضروری باتیں",
+      "units": 12,
+      "words": 21322,
+      "markers": 1,
+      "images_dropped": 0,
+      "em_dash": 269
+    },
+    {
+      "slug": "book-pehla-saal",
+      "title": "پہلا سال",
+      "units": 14,
+      "words": 21303,
+      "markers": 12,
+      "images_dropped": 0,
+      "em_dash": 375
+    },
+    {
+      "slug": "book-7-conversations-before-nikah",
+      "title": "7 Conversations Before Nikah",
+      "units": 10,
+      "words": 27917,
+      "markers": 9,
+      "images_dropped": 0,
+      "em_dash": 463
+    },
+    {
+      "slug": "book-bache-ka-ghussa",
+      "title": "بچے کا غصہ، والدین کا راستہ",
+      "units": 11,
+      "words": 20032,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 33
+    },
+    {
+      "slug": "book-larai-ki-jarein",
+      "title": "لڑائی کی جڑیں",
+      "units": 35,
+      "words": 184787,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 153
+    },
+    {
+      "slug": "book-hilm",
+      "title": "حِلم",
+      "units": 12,
+      "words": 20387,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "book-ghar-ka-rahnuma",
+      "title": "گھر کا رہنما",
+      "units": 12,
+      "words": 20417,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "book-qiyadat-bator-amanat",
+      "title": "قیادت بطورِ امانت",
+      "units": 12,
+      "words": 21339,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "book-ghar-ka-mali-sukoon",
+      "title": "گھر کا مالی سکون",
+      "units": 12,
+      "words": 20382,
+      "markers": 1,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "book-baap-hona-kafi-nahin",
+      "title": "باپ ہونا کافی نہیں",
+      "units": 12,
+      "words": 19945,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "book-aik-ghar-do-naslein",
+      "title": "ایک گھر، دو نسلیں",
+      "units": 12,
+      "words": 20172,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "book-rishta-ki-talash",
+      "title": "رشتہ کی تلاش",
+      "units": 13,
+      "words": 18493,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 2
+    },
+    {
+      "slug": "book-susral-ke-rishte",
+      "title": "سسرال کے رشتے",
+      "units": 13,
+      "words": 20327,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 5
+    },
+    {
+      "slug": "book-takhir-e-shadi",
+      "title": "تاخیرِ شادی",
+      "units": 13,
+      "words": 19875,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 4
+    },
+    {
+      "slug": "book-alihdgi-ke-baad",
+      "title": "علیحدگی کے بعد کا سفر",
+      "units": 13,
+      "words": 20180,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 1
+    },
+    {
+      "slug": "book-pehle-panch-saal",
+      "title": "پہلے پانچ سال",
+      "units": 13,
+      "words": 19489,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 6
+    },
+    {
+      "slug": "book-school-ka-daur",
+      "title": "سکول کا دور",
+      "units": 13,
+      "words": 19587,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 27
+    },
+    {
+      "slug": "book-noumri-ka-toofan",
+      "title": "نوعمری کا طوفان",
+      "units": 13,
+      "words": 19421,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 3
+    },
+    {
+      "slug": "book-beti-ki-tarbiyat",
+      "title": "بیٹی کی تربیت",
+      "units": 17,
+      "words": 19908,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 1
+    },
+    {
+      "slug": "book-bete-ki-tarbiyat",
+      "title": "بیٹے کی تربیت",
+      "units": 13,
+      "words": 19138,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 1
+    },
+    {
+      "slug": "book-aklota-bacha",
+      "title": "اکلوتا بچہ",
+      "units": 16,
+      "words": 21325,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "book-khatoon-e-khana",
+      "title": "خاتونِ خانہ کی تدبیر",
+      "units": 13,
+      "words": 18010,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 2
+    },
+    {
+      "slug": "book-zehni-thakawat",
+      "title": "ذہنی تھکاوٹ اور گھریلو دباؤ",
+      "units": 13,
+      "words": 19307,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 1
+    },
+    {
+      "slug": "book-bahar-ke-kaam",
+      "title": "باہر کے کام اور خاندانی زندگی",
+      "units": 13,
+      "words": 19028,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 1
+    },
+    {
+      "slug": "book-bohran-ke-baad",
+      "title": "بحران کے بعد کی شروعات",
+      "units": 13,
+      "words": 18904,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 2
+    },
+    {
+      "slug": "book-baat-cheet-ke-aadab",
+      "title": "گھر میں بات چیت کے آداب",
+      "units": 13,
+      "words": 20167,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "book-shukr-aur-mawaddat",
+      "title": "شکرگزاری اور مودت",
+      "units": 13,
+      "words": 22723,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 2
+    },
+    {
+      "slug": "book-maazrat-aur-darguzar",
+      "title": "معذرت اور درگزر",
+      "units": 13,
+      "words": 25564,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 1
+    },
+    {
+      "slug": "book-hasad-aur-mawazna",
+      "title": "حسد اور موازنہ",
+      "units": 13,
+      "words": 22550,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 4
+    },
+    {
+      "slug": "book-mardana-jazbati-bojh",
+      "title": "مردانہ جذباتی بوجھ",
+      "units": 16,
+      "words": 22868,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 1
+    },
+    {
+      "slug": "book-islah-zaat-ul-bain",
+      "title": "اصلاحِ ذاتِ البین",
+      "units": 13,
+      "words": 23963,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 7
+    },
+    {
+      "slug": "book-screen-ki-chhaon",
+      "title": "اسکرین کی گھنی چھاؤں",
+      "units": 13,
+      "words": 24405,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 12
+    },
+    {
+      "slug": "book-social-media-tawaqquaat",
+      "title": "سوشل میڈیا اور ازدواجی توقعات",
+      "units": 13,
+      "words": 24216,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 19
+    },
+    {
+      "slug": "book-naujawan-18-30",
+      "title": "نوجوان 18 تا 30",
+      "units": 14,
+      "words": 25290,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 25
+    },
+    {
+      "slug": "book-ghair-mulki-saqafat",
+      "title": "غیر ملکی ثقافت اور اسلامی شناخت",
+      "units": 13,
+      "words": 23537,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 10
+    },
+    {
+      "slug": "book-gharelu-khurak",
+      "title": "گھریلو خوراک اور صحت",
+      "units": 13,
+      "words": 22360,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 20
+    },
+    {
+      "slug": "book-tehwar-o-taqreebat",
+      "title": "تہوار و تقریبات",
+      "units": 12,
+      "words": 23289,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "book-ghar-ki-ibadat-gah",
+      "title": "گھر کی عبادت گاہ",
+      "units": 12,
+      "words": 22845,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "book-khandani-dastawezat",
+      "title": "خاندانی دستاویزات",
+      "units": 12,
+      "words": 23372,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "book-bohran-mein-khandan",
+      "title": "بحران میں خاندان",
+      "units": 12,
+      "words": 22903,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "book-budhape-ki-dehleez",
+      "title": "بڑھاپے کی دہلیز",
+      "units": 12,
+      "words": 22894,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "book-rishta-daron-ke-huqooq",
+      "title": "رشتہ داروں کے حقوق",
+      "units": 12,
+      "words": 22545,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "book-mahalla-o-mehman-nawazi",
+      "title": "محلہ و مہمان نوازی",
+      "units": 13,
+      "words": 22622,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 21
+    },
+    {
+      "slug": "book-khasoosi-zarooriat-ke-bache",
+      "title": "خصوصی ضروریات کے بچے",
+      "units": 13,
+      "words": 23993,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 14
+    },
+    {
+      "slug": "book-kafalaat-e-yateem",
+      "title": "کفالتِ یتیم",
+      "units": 14,
+      "words": 23059,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 14
+    },
+    {
+      "slug": "book-khandani-meeras",
+      "title": "خاندانی میراث",
+      "units": 14,
+      "words": 23900,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 21
+    },
+    {
+      "slug": "book-zakat-o-sadaqat",
+      "title": "زکوٰۃ و صدقات",
+      "units": 14,
+      "words": 23333,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 10
+    },
+    {
+      "slug": "book-gharelu-mulazimeen",
+      "title": "گھریلو ملازمین کے حقوق",
+      "units": 14,
+      "words": 23138,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 13
+    },
+    {
+      "slug": "book-dada-dadi",
+      "title": "دادا دادی اور پوتے پوتیاں",
+      "units": 14,
+      "words": 24188,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 10
+    },
+    {
+      "slug": "book-shadi-ki-aasan-raah",
+      "title": "شادی کی آسان راہ",
+      "units": 14,
+      "words": 23370,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 12
+    },
+    {
+      "slug": "book-sales-ka-funn",
+      "title": "سیلز کا فن",
+      "units": 14,
+      "words": 23556,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 10
+    },
+    {
+      "slug": "book-corporate-culture",
+      "title": "کارپوریٹ کلچر",
+      "units": 13,
+      "words": 23512,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 11
+    },
+    {
+      "slug": "book-business-qiyadat",
+      "title": "بزنس قیادت",
+      "units": 13,
+      "words": 23540,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "book-team-sazi",
+      "title": "ٹیم سازی",
+      "units": 13,
+      "words": 23607,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 2
+    },
+    {
+      "slug": "book-customer-aur-aitemad",
+      "title": "کسٹمر اور اعتماد",
+      "units": 13,
+      "words": 23533,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 68
+    }
+  ],
+  "total_units": 952,
+  "total_words": 1729206,
+  "business_words": 281514,
+  "em_dash_ui_files": [],
+  "link_problems": [],
+  "gate": {
+    "login": "mani-writes",
+    "sha256": "463993f7ddc889dd4855814a620c94dd85abab7f03de10ae6eecdb6b1f9066f9",
+    "pages": 69
+  }
+}

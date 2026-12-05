@@ -372,7 +372,6 @@ BOOK5_ORDER = ['v1-tamheed', 'v1-bab1a', 'v1-bab1b', 'v1-bab1c',
 STATUS_CARDS = {
     'marriage': [
         {'title': 'ازدواجیات', 'note': 'منصوبہ تیار ہے', 'status': 'جلد آ رہا ہے'},
-        {'title': 'خطوط کی کتاب', 'note': 'تحقیق کا مرحلہ', 'status': 'جلد آ رہا ہے'},
         {'title': 'گھر کے پریکٹیکل مسئلے اور ان کا پریکٹیکل حل', 'note': 'خاکہ تیار ہے', 'status': 'جلد آ رہا ہے'},
     ],
     'business': [
@@ -381,6 +380,7 @@ STATUS_CARDS = {
 }
 
 LOG_ENTRIES = [
+    ('رشد کی دہلیز', '۶ دسمبر ۲۰۲۶', 'مسودہ فائنل', '۶۶٬۴۳۷ الفاظ'),
     ('سگھڑ', '۱ دسمبر ۲۰۲۶', 'مسودہ فائنل', '۳۷٬۸۰۵ الفاظ'),
     ('عورت کا سگھڑاپا: تاریخ', '۲۸ نومبر ۲۰۲۶', 'مسودہ فائنل', '۳۳٬۳۱۳ الفاظ (متن)'),
     ('بزنس بکس (۱۰ کتب)', '۲۹ نومبر ۲۰۲۶', 'نظر ثانی مکمل', '۲۸۱٬۵۱۴ الفاظ'),
@@ -1053,6 +1053,11 @@ def build_books():
         title = first.lstrip('# ').strip()
         assert title == BIZ_TITLES[i], f'business book {i} title mismatch: {title!r} != {BIZ_TITLES[i]!r}'
         add_book(f'biz-{i:02d}', title, None, 'عمران اسلم', path, 'h1', 'business')
+
+    # --- Letters book (marriage)
+    add_book('rushd-ki-dahleez', 'رشد کی دہلیز', 'باپ کے خطوط، ماں کے خطوط: بلوغت سے رشد تک', 'عمران اسلم',
+             BASE + '/letters-book-sex-education/manuscript-site-2026-12-06.md', 'h1', 'marriage',
+             price_note='قیمت طے ہونا باقی ہے')
 
     # --- Akbariyan (partial draft)
     add_book('akbariyan', 'اکبریاں', None, 'عمران اسلم',

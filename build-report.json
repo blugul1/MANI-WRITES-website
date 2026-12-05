@@ -22,7 +22,7 @@
       "slug": "biz-01",
       "title": "لین دین، معاہدہ، معاملات",
       "units": 18,
-      "words": 28909,
+      "words": 29612,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 0
@@ -31,7 +31,7 @@
       "slug": "biz-02",
       "title": "دستخط سے پہلے",
       "units": 16,
-      "words": 28274,
+      "words": 28606,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 0
@@ -40,7 +40,7 @@
       "slug": "biz-03",
       "title": "چھوٹا آغاز: ریڑھی سے دکان، گھر سے مارکیٹ",
       "units": 16,
-      "words": 29426,
+      "words": 29675,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 0
@@ -49,7 +49,7 @@
       "slug": "biz-04",
       "title": "دکان کا پیسہ",
       "units": 16,
-      "words": 28301,
+      "words": 28430,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 0
@@ -58,7 +58,7 @@
       "slug": "biz-05",
       "title": "مال بنانا، مال بچانا",
       "units": 16,
-      "words": 27755,
+      "words": 27686,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 0
@@ -67,7 +67,7 @@
       "slug": "biz-06",
       "title": "زمین خریدنا",
       "units": 16,
-      "words": 28111,
+      "words": 28977,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 0
@@ -76,7 +76,7 @@
       "slug": "biz-07",
       "title": "زمین ہاتھ میں",
       "units": 16,
-      "words": 28840,
+      "words": 27818,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 0
@@ -85,7 +85,7 @@
       "slug": "biz-08",
       "title": "پردیس",
       "units": 16,
-      "words": 29356,
+      "words": 28884,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 0
@@ -94,7 +94,7 @@
       "slug": "biz-09",
       "title": "ڈوبنا اور اٹھنا",
       "units": 16,
-      "words": 26187,
+      "words": 26156,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 0
@@ -103,7 +103,16 @@
       "slug": "biz-10",
       "title": "دکان اور ڈیجیٹل دنیا",
       "units": 16,
-      "words": 26355,
+      "words": 26154,
+      "markers": 0,
+      "images_dropped": 0,
+      "em_dash": 0
+    },
+    {
+      "slug": "rushd-ki-dahleez",
+      "title": "رشد کی دہلیز",
+      "units": 19,
+      "words": 66321,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 0
@@ -613,14 +622,14 @@
       "em_dash": 0
     }
   ],
-  "total_units": 960,
-  "total_words": 1911494,
-  "business_words": 281514,
+  "total_units": 979,
+  "total_words": 1978299,
+  "business_words": 281998,
   "em_dash_ui_files": [],
   "link_problems": [],
   "gate": {
     "login": "mani-writes",
     "sha256": "463993f7ddc889dd4855814a620c94dd85abab7f03de10ae6eecdb6b1f9066f9",
-    "pages": 69
+    "pages": 70
   }
 }
