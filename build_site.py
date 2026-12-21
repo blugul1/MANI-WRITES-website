@@ -332,12 +332,26 @@ def load_slug_map():
 
 MAP = load_slug_map()
 
-BIZ_TITLES = {
-    1: 'لین دین، معاہدہ، معاملات', 2: 'دستخط سے پہلے',
-    3: 'چھوٹا آغاز: ریڑھی سے دکان، گھر سے مارکیٹ', 4: 'دکان کا پیسہ',
-    5: 'مال بنانا، مال بچانا', 6: 'زمین خریدنا', 7: 'زمین ہاتھ میں',
-    8: 'پردیس', 9: 'ڈوبنا اور اٹھنا', 10: 'دکان اور ڈیجیٹل دنیا',
-}
+# Business books: five merged volumes (Imran, 21 Dec 2026), reader edition
+# only. The internal research back matter (references, glossary, fiqh
+# appendix) stays in separate internal files and never enters the site.
+BIZ_VOLUMES = [
+    ('biz-vol-1', 'لین دین اور دستخط',
+     'بازار کے معاملات سے ضمانت، بیعانے اور شراکت تک',
+     'volume-1-lenden-aur-dastakhat.md'),
+    ('biz-vol-2', 'چھوٹا آغاز، دکان کا پیسہ',
+     'ریڑھی اور گھر کے کام سے چلتی دکان کے حساب تک',
+     'volume-2-chhota-aghaz-dukan-ka-paisa.md'),
+    ('biz-vol-3', 'زمین خریدنا، زمین ہاتھ میں',
+     'پلاٹ کے سودے سے قبضے، تعمیر اور کرایہ داری تک',
+     'volume-3-zameen.md'),
+    ('biz-vol-4', 'پردیس، ڈوبنا اور اٹھنا',
+     'کمائی اور واپسی سے نقصان کے بعد دوبارہ آغاز تک',
+     'volume-4-pardes-doobna-uthna.md'),
+    ('biz-vol-5', 'مال بنانا، مال بیچنا',
+     'ورکشاپ کی پیداوار سے ڈیجیٹل دنیا کی فروخت تک',
+     'volume-5-maal-aur-digital.md'),
+]
 
 BOOK4_ORDER = ['tamheed', 'bab1', 'bab2', 'bab3', 'bab4', 'bab5', 'bab6',
                'bab7', 'bab8', 'ikhtitam', 'appendix']
@@ -383,7 +397,7 @@ LOG_ENTRIES = [
     ('رشد کی دہلیز', '۶ دسمبر ۲۰۲۶', 'مسودہ فائنل', '۶۸٬۷۴۹ الفاظ'),
     ('سگھڑ', '۱ دسمبر ۲۰۲۶', 'مسودہ فائنل', '۳۷٬۸۰۵ الفاظ'),
     ('عورت کا سگھڑاپا: تاریخ', '۲۸ نومبر ۲۰۲۶', 'مسودہ فائنل', '۳۳٬۳۱۳ الفاظ (متن)'),
-    ('بزنس بکس (۱۰ کتب)', '۲۹ نومبر ۲۰۲۶', 'نظر ثانی مکمل', '۲۸۱٬۵۱۴ الفاظ'),
+    ('بزنس بکس (پانچ جلدیں + ورک بک)', '۲۲ دسمبر ۲۰۲۶', 'مکمل صورت، تحقیقی مواد کے بغیر', '۲۲۱٬۵۴۲ الفاظ'),
     ('۵۵ کتابوں کا پروگرام', '۴ دسمبر ۲۰۲۶', 'آواز پاس مکمل، حتمی صورت', 'ایڈ پبلشڈ'),
     ('اکبریاں', '۱۴ نومبر ۲۰۲۶', 'مسودہ جزوی (تمہید + ۲ باب)', '۴٬۱۸۸ الفاظ'),
 ]
@@ -1043,16 +1057,17 @@ def build_books():
              BASE + '/saghar-history-book-2026-11-26/draft/manuscript-unified.md', 'h1', 'saghar',
              price_note='قیمت طے ہونا باقی ہے', display_words=33313, expected_words=33862)
 
-    # --- Business books (10 publish-ready)
-    biz_dir = BASE + '/business-books-10/publish-ready'
-    biz_files = sorted(f for f in os.listdir(biz_dir) if f.startswith('book-') and f.endswith('.md'))
-    assert len(biz_files) == 10, f'expected 10 business books, found {len(biz_files)}'
-    for i, fname in enumerate(biz_files, 1):
+    # --- Business books: five merged volumes + workbook (reader edition)
+    biz_dir = BASE + '/business-books-10/five-volumes-2026-12-21'
+    for slug, title, subtitle, fname in BIZ_VOLUMES:
         path = os.path.join(biz_dir, fname)
         first = open(path, encoding='utf-8').read().split('\n')[0]
-        title = first.lstrip('# ').strip()
-        assert title == BIZ_TITLES[i], f'business book {i} title mismatch: {title!r} != {BIZ_TITLES[i]!r}'
-        add_book(f'biz-{i:02d}', title, None, 'عمران اسلم', path, 'h1', 'business')
+        assert first.lstrip('# ').strip() == title, f'volume title mismatch: {first!r} != {title!r}'
+        add_book(slug, title, subtitle, 'عمران اسلم', path, 'h1', 'business')
+    add_book('biz-workbook', 'پانچ کاروباری جلدوں کی ورک بک شیٹس',
+             'ہر جلد کے دونوں حصوں کے لیے خالی عملی شیٹس', 'عمران اسلم',
+             BASE + '/business-books-10/repair-2026-12-21/workbook-sheets.md',
+             'h2', 'business')
 
     # --- Letters book (marriage)
     add_book('rushd-ki-dahleez', 'رشد کی دہلیز', 'باپ کے خطوط، ماں کے خطوط: بلوغت سے رشد تک', 'عمران اسلم',
@@ -1132,6 +1147,8 @@ def card_meta(book):
         return f"تمہید + {ur(21)} ابواب + اختتام · {ur(book['words'])} الفاظ"
     if book['slug'] == 'saghar-history':
         return f"تمہید + {ur(22)} ابواب + اختتام · {ur(book['words'])} الفاظ"
+    if book['slug'] == 'biz-workbook':
+        return f"{ur(20)} خالی شیٹس · {ur(book['words'])} الفاظ"
     if book['slug'] == 'akbariyan':
         return f"تمہید + {ur(2)} باب · {ur(book['words'])} الفاظ"
     bab = sum(1 for u in book['units'] if u['heading'].startswith('باب '))

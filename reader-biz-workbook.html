@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پانچ کاروباری جلدوں کی ورک بک شیٹس | مانی رائیٹس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="reader.css">
+
+<style>
+/* login gate: hide every direct body child except the overlay and logout */
+body.gate-locked > *:not(#gate-overlay):not(#gate-logout) { display: none !important; }
+#gate-overlay { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; background: #FDF9F0; overflow-y: auto; }
+#gate-overlay[hidden] { display: none; }
+.gate-card { width: 100%; max-width: 420px; text-align: center; background: #FFFDF8; border: 1px solid #E7DCC8; border-radius: 24px; padding: 32px 28px; box-shadow: 0 10px 30px rgba(51, 80, 63, 0.12); }
+.gate-motifs { display: flex; justify-content: center; gap: 12px; align-items: center; }
+.gate-motifs .motif-butterfly { width: 56px; height: auto; }
+.gate-motifs .motif-flower { width: 30px; height: auto; }
+.gate-card h1 { font-size: 1.6rem; color: #33503F; margin: 12px 0 4px; }
+.gate-sub { color: #5A6B5E; margin: 0 0 20px; }
+.gate-field { text-align: right; margin-bottom: 14px; }
+.gate-field label { display: block; font-weight: 600; color: #33503F; margin-bottom: 4px; }
+.gate-field input { width: 100%; box-sizing: border-box; padding: 10px 12px; font-family: inherit; font-size: 1rem; line-height: 1.8; border: 1px solid #A8C5A0; border-radius: 12px; background: #FDF9F0; color: #33503F; direction: ltr; text-align: left; }
+.gate-field input:focus { outline: 2px solid #7FA98C; outline-offset: 1px; }
+.gate-submit { width: 100%; padding: 12px; font-family: inherit; font-size: 1.05rem; font-weight: 700; color: #FFFDF8; background: #7FA98C; border: none; border-radius: 14px; cursor: pointer; }
+.gate-submit:hover { background: #6B9678; }
+.gate-error { color: #A85B5B; background: #F9E8E8; border-radius: 10px; padding: 8px 10px; margin: 14px 0 0; }
+.gate-hint { color: #7A8A7D; font-size: 0.85rem; margin: 16px 0 0; }
+#gate-logout { position: fixed; top: 12px; inset-inline-start: 12px; z-index: 900; padding: 6px 12px; font-family: inherit; font-size: 0.85rem; color: #33503F; background: #FFFDF8; border: 1px solid #A8C5A0; border-radius: 999px; cursor: pointer; box-shadow: 0 2px 8px rgba(51, 80, 63, 0.10); }
+#gate-logout[hidden] { display: none; }
+/* v3: گیٹ کا "باہر نکلیں" بٹن ہر جگہ چھپا دیا گیا (gate.js کو ہاتھ نہیں لگایا)؛
+   لاگ آؤٹ صرف شیلف کے ہیڈر سے ہوتا ہے (shelf.js)، تصدیق پوچھ کر۔ */
+#gate-logout { display: none !important; }
+</style>
+
+</head>
+<body class="reader-page gate-locked theme-aide" data-book-slug="biz-workbook" data-book-title="پانچ کاروباری جلدوں کی ورک بک شیٹس">
+<div id="gate-overlay" role="dialog" aria-label="لاگ ان"><div class="gate-card"><div class="gate-motifs"><svg class="motif-butterfly" viewBox="0 0 60 50" aria-hidden="true"><path d="M30 24 C20 4 5 7 8 21 C10 31 22 30 30 24 Z" fill="#F6C9D4"/><path d="M30 24 C40 4 55 7 52 21 C50 31 38 30 30 24 Z" fill="#F2A9BC"/><path d="M30 26 C24 33 20 42 24 46 C27 48 30 40 30 26 Z" fill="#F9DCE3"/><path d="M30 26 C36 33 40 42 36 46 C33 48 30 40 30 26 Z" fill="#F4B8C9"/><ellipse cx="30" cy="28" rx="2.4" ry="9" fill="#7FA98C"/><path d="M28 20 Q26 14 22 12 M32 20 Q34 14 38 12" stroke="#7FA98C" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg><svg class="motif-flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F6C9D4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="27" cy="29" r="6"/><circle cx="13" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle cx="20" cy="20" r="5" fill="#F2D98C"/></svg></div><h1>مانی رائیٹس</h1><p class="gate-sub">کتابیں پڑھنے کے لیے لاگ ان کریں</p><form id="gate-form" method="post" action="#"><div class="gate-field"><label for="gate-login">لاگ ان</label><input id="gate-login" name="login" type="text" autocomplete="username" required></div><div class="gate-field"><label for="gate-password">پاس ورڈ</label><input id="gate-password" name="password" type="password" autocomplete="current-password" required></div><p id="gate-error" class="gate-error" hidden>لاگ ان یا پاس ورڈ درست نہیں ہے، دوبارہ کوشش کریں</p><button class="gate-submit" type="submit">داخل ہوں</button></form><p class="gate-hint">لاگ ان اور پاس ورڈ اسی سے لیں جس نے آپ کو یہ لنک بھیجا ہے۔</p></div></div><button type="button" id="gate-logout" hidden>باہر نکلیں</button>
+<div class="reader-progress"><div id="progress-bar"></div></div>
+<header class="garden-header">
+  <div class="garden-motifs"><svg class="motif-butterfly" viewBox="0 0 60 50" aria-hidden="true"><path d="M30 24 C20 4 5 7 8 21 C10 31 22 30 30 24 Z" fill="#F6C9D4"/><path d="M30 24 C40 4 55 7 52 21 C50 31 38 30 30 24 Z" fill="#F2A9BC"/><path d="M30 26 C24 33 20 42 24 46 C27 48 30 40 30 26 Z" fill="#F9DCE3"/><path d="M30 26 C36 33 40 42 36 46 C33 48 30 40 30 26 Z" fill="#F4B8C9"/><ellipse cx="30" cy="28" rx="2.4" ry="9" fill="#7FA98C"/><path d="M28 20 Q26 14 22 12 M32 20 Q34 14 38 12" stroke="#7FA98C" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg><svg class="motif-flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F6C9D4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="27" cy="29" r="6"/><circle cx="13" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle cx="20" cy="20" r="5" fill="#F2D98C"/></svg></div>
+  <p class="garden-kicker">مانی رائیٹس</p>
+  <h1>پانچ کاروباری جلدوں کی ورک بک شیٹس</h1>
+  <p class="book-subtitle">ہر جلد کے دونوں حصوں کے لیے خالی عملی شیٹس</p>
+  <p class="book-author">عمران اسلم</p>
+  <p class="book-meta">۱۰ حصے · ۳٬۱۳۴ الفاظ</p>
+  
+  <div class="reader-toolbar">
+    <button type="button" id="font-smaller" aria-label="خط چھوٹا کریں">ا-</button>
+    <button type="button" id="font-bigger" aria-label="خط بڑا کریں">ا+</button>
+    <button type="button" id="sound-toggle">آواز: آن</button>
+    <button type="button" id="notes-toggle">نوٹس</button>
+    <button type="button" id="export-notes">ایکسپورٹ</button>
+    <a class="tool-link" href="index.html">شیلف پر واپس</a>
+  </div>
+</header>
+<main class="reader-main">
+  <nav class="toc" aria-label="فہرست"><h2>فہرست</h2><ol><li><a href="#u02" data-page="1">جلد 1، حصہ اول۔ بازار کا نقشہ</a></li><li><a href="#u03" data-page="3">جلد 1، حصہ دوم۔ دستخط سے پہلے</a></li><li><a href="#u04" data-page="6">جلد 2، حصہ اول۔ چھوٹا آغاز</a></li><li><a href="#u05" data-page="8">جلد 2، حصہ دوم۔ دکان کا پیسہ</a></li><li><a href="#u06" data-page="10">جلد 3، حصہ اول۔ زمین خریدنا</a></li><li><a href="#u07" data-page="12">جلد 3، حصہ دوم۔ زمین ہاتھ میں</a></li><li><a href="#u08" data-page="14">جلد 4، حصہ اول۔ پردیس</a></li><li><a href="#u09" data-page="16">جلد 4، حصہ دوم۔ ڈوبنا اور اٹھنا</a></li><li><a href="#u10" data-page="18">جلد 5، حصہ اول۔ مال بنانا، مال بچانا</a></li><li><a href="#u11" data-page="20">جلد 5، حصہ دوم۔ دکان اور ڈیجیٹل دنیا</a></li></ol></nav>
+  <div id="book-stage">
+    <div class="book" id="book" data-dir="rtl" lang="ur" dir="rtl">
+<div class="flip-page cover" data-unit="cover" data-unit-title="سرورق"><p class="cover-kicker">مانی رائیٹس</p><svg class="motif-butterfly" viewBox="0 0 60 50" aria-hidden="true"><path d="M30 24 C20 4 5 7 8 21 C10 31 22 30 30 24 Z" fill="#F6C9D4"/><path d="M30 24 C40 4 55 7 52 21 C50 31 38 30 30 24 Z" fill="#F2A9BC"/><path d="M30 26 C24 33 20 42 24 46 C27 48 30 40 30 26 Z" fill="#F9DCE3"/><path d="M30 26 C36 33 40 42 36 46 C33 48 30 40 30 26 Z" fill="#F4B8C9"/><ellipse cx="30" cy="28" rx="2.4" ry="9" fill="#7FA98C"/><path d="M28 20 Q26 14 22 12 M32 20 Q34 14 38 12" stroke="#7FA98C" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg><h2>پانچ کاروباری جلدوں کی ورک بک شیٹس</h2><p class="cover-sub">ہر جلد کے دونوں حصوں کے لیے خالی عملی شیٹس</p><div class="cover-author">عمران اسلم</div><p>۱۰ حصے · ۳٬۱۳۴ الفاظ</p></div>
+<div class="flip-page" data-unit="u02" data-unit-title="جلد 1، حصہ اول۔ بازار کا نقشہ" id="u02"><div class="page-unit-head"><svg class="motif-flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F6C9D4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="27" cy="29" r="6"/><circle cx="13" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle cx="20" cy="20" r="5" fill="#F2D98C"/></svg><h2>جلد 1، حصہ اول۔ بازار کا نقشہ</h2><svg class="motif-flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F6C9D4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="27" cy="29" r="6"/><circle cx="13" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle cx="20" cy="20" r="5" fill="#F2D98C"/></svg></div>
+<blockquote data-pid="biz-workbook:u02:p001"><strong>اصول:</strong> معاملہ زبانی نہ رہے، نقشے میں آ جائے تو اختلاف چھوٹا ہو جاتا ہے۔</blockquote>
+<blockquote data-pid="biz-workbook:u02:p002"><strong>اگلا قدم:</strong> آج کے ایک معاملے کو نقشے کے چھ خانوں میں لکھیں۔</blockquote>
+<h4>شیٹ۔ معاملے کا مشترکہ نقشہ</h4>
+<p data-pid="biz-workbook:u02:p003">جلد و حصہ: جلد 1، حصہ اول۔ بازار کا نقشہ</p>
+<p data-pid="biz-workbook:u02:p004">ہدایت: ہر نئے معاملے پر ایک سطر بھریں اور دستخط یا گواہ کا خانہ خالی نہ چھوڑیں۔</p></div>
+<div class="flip-page" data-unit="u02" data-unit-title="جلد 1، حصہ اول۔ بازار کا نقشہ"><div class="table-wrap"><table><thead><tr><th>تاریخ</th><th>فریق کا نام</th><th>مقصد</th><th>شرط</th><th>رقم</th><th>ادائیگی کی تاریخ</th><th>ثبوت یا رسید</th><th>دستخط یا گواہ</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<h4>شیٹ۔ ادھار اور تصفیہ شیٹ</h4>
+<p data-pid="biz-workbook:u02:p005">جلد و حصہ: جلد 1، حصہ اول۔ بازار کا نقشہ</p>
+<p data-pid="biz-workbook:u02:p006">ہدایت: ادھار دیتے وقت وعدے کی تاریخ لکھیں، وصولی پر باقی رقم اسی سطر میں واضح کریں۔</p>
+<div class="table-wrap"><table><thead><tr><th>تاریخ</th><th>نام</th><th>اصل رقم</th><th>وعدے کی تاریخ</th><th>وصول شدہ</th><th>باقی رقم</th><th>اگلی تاریخ</th><th>نوٹ</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div></div>
+<div class="flip-page" data-unit="u03" data-unit-title="جلد 1، حصہ دوم۔ دستخط سے پہلے" id="u03"><div class="page-unit-head"><svg class="motif-flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F6C9D4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="27" cy="29" r="6"/><circle cx="13" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle cx="20" cy="20" r="5" fill="#F2D98C"/></svg><h2>جلد 1، حصہ دوم۔ دستخط سے پہلے</h2><svg class="motif-flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F6C9D4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="27" cy="29" r="6"/><circle cx="13" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle cx="20" cy="20" r="5" fill="#F2D98C"/></svg></div>
+<blockquote data-pid="biz-workbook:u03:p007"><strong>اصول:</strong> قلم چلنے سے پہلے کا وقفہ ہی اصل حفاظت ہے۔</blockquote>
+<blockquote data-pid="biz-workbook:u03:p008"><strong>اگلا قدم:</strong> کسی بھی کاغذ پر دستخط سے پہلے جانچ شیٹ کی ہر سطر پڑھ کر نشان لگائیں۔</blockquote>
+<h4>شیٹ۔ قلم چلنے سے پہلے کی جانچ شیٹ</h4>
+<p data-pid="biz-workbook:u03:p009">جلد و حصہ: جلد 1، حصہ دوم۔ دستخط سے پہلے</p>
+<p data-pid="biz-workbook:u03:p010">ہدایت: جو بات سمجھ نہ آئے اس کے سامنے سوال لکھیں، جواب ملنے سے پہلے دستخط</p></div>
+<div class="flip-page" data-unit="u03" data-unit-title="جلد 1، حصہ دوم۔ دستخط سے پہلے"><p data-pid="biz-workbook:u03:p010" class="cont">نہ کریں۔</p>
+<div class="table-wrap"><table><thead><tr><th>شق یا بات</th><th>میں نے کیا سمجھا</th><th>میرا سوال</th><th>جواب کس نے دیا</th><th>خطرہ کیا ہے</th><th>فیصلہ</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<h4>شیٹ۔ ضمانت، بیعانہ اور شراکت کی مالی ذمہ داری شیٹ</h4>
+<p data-pid="biz-workbook:u03:p011">جلد و حصہ: جلد 1، حصہ دوم۔ دستخط سے پہلے</p>
+<p data-pid="biz-workbook:u03:p012">ہدایت: ہر ذمہ داری کی رقم اور آخری حد پہلے دن لکھیں۔</p></div>
+<div class="flip-page" data-unit="u03" data-unit-title="جلد 1، حصہ دوم۔ دستخط سے پہلے"><div class="table-wrap"><table><thead><tr><th>معاملے کی قسم</th><th>دوسرا فریق</th><th>کل رقم</th><th>میری ذمہ داری کی حد</th><th>واپسی یا ضبط کی شرط</th><th>علیحدگی کی شرط</th><th>آخری تاریخ</th><th>نوٹ</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div></div>
+<div class="flip-page" data-unit="u04" data-unit-title="جلد 2، حصہ اول۔ چھوٹا آغاز" id="u04"><div class="page-unit-head"><svg class="motif-flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F6C9D4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="27" cy="29" r="6"/><circle cx="13" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle cx="20" cy="20" r="5" fill="#F2D98C"/></svg><h2>جلد 2، حصہ اول۔ چھوٹا آغاز</h2><svg class="motif-flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F6C9D4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="27" cy="29" r="6"/><circle cx="13" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle cx="20" cy="20" r="5" fill="#F2D98C"/></svg></div>
+<blockquote data-pid="biz-workbook:u04:p013"><strong>اصول:</strong> بچت کا ڈبہ تب کام کرتا ہے جب اس کے ساتھ حساب بھی چلتا ہے۔</blockquote>
+<blockquote data-pid="biz-workbook:u04:p014"><strong>اگلا قدم:</strong> آج کی کمائی، گھر کا خرچ اور بچت ایک سطر میں لکھیں۔</blockquote>
+<h4>شیٹ۔ روز کی بچت شیٹ</h4>
+<p data-pid="biz-workbook:u04:p015">جلد و حصہ: جلد 2، حصہ اول۔ چھوٹا آغاز</p>
+<p data-pid="biz-workbook:u04:p016">ہدایت: دن ختم ہونے سے پہلے سطر مکمل کریں، اندازہ ہو تو اندازہ لکھیں۔</p></div>
+<div class="flip-page" data-unit="u04" data-unit-title="جلد 2، حصہ اول۔ چھوٹا آغاز"><div class="table-wrap"><table><thead><tr><th>تاریخ</th><th>آج کی کمائی</th><th>گھر کا خرچ</th><th>بچت</th><th>کل جمع</th><th>نوٹ</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<h4>شیٹ۔ آرڈر اور قیمت شیٹ</h4>
+<p data-pid="biz-workbook:u04:p017">جلد و حصہ: جلد 2، حصہ اول۔ چھوٹا آغاز</p>
+<p data-pid="biz-workbook:u04:p018">ہدایت: قیمت بتانے سے پہلے کام، مٹیریل اور وقت الگ الگ لکھیں۔</p>
+<div class="table-wrap"><table><thead><tr><th>تاریخ</th><th>گاہک</th><th>کام</th><th>مٹیریل کی لاگت</th><th>وقت</th><th>طے شدہ قیمت</th><th>وصول شدہ</th><th>باقی</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div></div>
+<div class="flip-page" data-unit="u05" data-unit-title="جلد 2، حصہ دوم۔ دکان کا پیسہ" id="u05"><div class="page-unit-head"><svg class="motif-flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F6C9D4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="27" cy="29" r="6"/><circle cx="13" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle cx="20" cy="20" r="5" fill="#F2D98C"/></svg><h2>جلد 2، حصہ دوم۔ دکان کا پیسہ</h2><svg class="motif-flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F6C9D4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="27" cy="29" r="6"/><circle cx="13" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle cx="20" cy="20" r="5" fill="#F2D98C"/></svg></div>
+<blockquote data-pid="biz-workbook:u05:p019"><strong>اصول:</strong> نام وعدہ ہے، اور وعدہ حساب سے نبھتا ہے۔</blockquote>
+<blockquote data-pid="biz-workbook:u05:p020"><strong>اگلا قدم:</strong> ایک چیز کی لاگت سے دام تک کا پورا حساب آج لکھیں۔</blockquote>
+<h4>شیٹ۔ لاگت سے دام تک شیٹ</h4>
+<p data-pid="biz-workbook:u05:p021">جلد و حصہ: جلد 2، حصہ دوم۔ دکان کا پیسہ</p>
+<p data-pid="biz-workbook:u05:p022">ہدایت: ہر خرچ الگ خانے میں رکھیں تاکہ منافع اندازہ نہ رہے۔</p></div>
+<div class="flip-page" data-unit="u05" data-unit-title="جلد 2، حصہ دوم۔ دکان کا پیسہ"><div class="table-wrap"><table><thead><tr><th>چیز</th><th>خرید قیمت</th><th>نقل و حمل</th><th>دیگر خرچ</th><th>کل لاگت</th><th>دام</th><th>منافع</th><th>نوٹ</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<h4>شیٹ۔ ادھار کی حد اور وصولی شیٹ</h4>
+<p data-pid="biz-workbook:u05:p023">جلد و حصہ: جلد 2، حصہ دوم۔ دکان کا پیسہ</p>
+<p data-pid="biz-workbook:u05:p024">ہدایت: حد پہلے طے کریں، وعدہ ٹوٹے تو نئی تاریخ اسی شیٹ پر لکھیں۔</p>
+<div class="table-wrap"><table><thead><tr><th>نام</th><th>ادھار کی حد</th><th>موجودہ ادھار</th><th>وعدے کی تاریخ</th><th>وصولی</th><th>باقی</th><th>اگلا قدم</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div></div>
+<div class="flip-page" data-unit="u06" data-unit-title="جلد 3، حصہ اول۔ زمین خریدنا" id="u06"><div class="page-unit-head"><svg class="motif-flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F6C9D4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="27" cy="29" r="6"/><circle cx="13" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle cx="20" cy="20" r="5" fill="#F2D98C"/></svg><h2>جلد 3، حصہ اول۔ زمین خریدنا</h2><svg class="motif-flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F6C9D4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="27" cy="29" r="6"/><circle cx="13" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle cx="20" cy="20" r="5" fill="#F2D98C"/></svg></div>
+<blockquote data-pid="biz-workbook:u06:p025"><strong>اصول:</strong> کاغذ، ریکارڈ اور زمین تینوں ایک بات کہیں تو سودا مضبوط ہوتا ہے۔</blockquote>
+<blockquote data-pid="biz-workbook:u06:p026"><strong>اگلا قدم:</strong> رجسٹری سے پہلے ہر دستاویز کے سامنے دیکھا یا نہیں دیکھا لکھیں۔</blockquote>
+<h4>شیٹ۔ زمین کی دستاویز جانچ شیٹ</h4>
+<p data-pid="biz-workbook:u06:p027">جلد و حصہ: جلد 3، حصہ اول۔ زمین خریدنا</p>
+<p data-pid="biz-workbook:u06:p028">ہدایت: اصل دیکھے بغیر نقل پر بھروسا نہ کریں، کمی ہو تو اگلا قدم لکھیں۔</p></div>
+<div class="flip-page" data-unit="u06" data-unit-title="جلد 3، حصہ اول۔ زمین خریدنا"><div class="table-wrap"><table><thead><tr><th>دستاویز</th><th>اصل دیکھا</th><th>نقل ملی</th><th>نام اور نمبر ملان</th><th>کمی یا اعتراض</th><th>اگلا قدم</th><th>تاریخ</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<h4>شیٹ۔ زمین خریدنے کی مکمل لاگت شیٹ</h4>
+<p data-pid="biz-workbook:u06:p029">جلد و حصہ: جلد 3، حصہ اول۔ زمین خریدنا</p>
+<p data-pid="biz-workbook:u06:p030">ہدایت: قیمت کے ساتھ ہر خرچ جوڑیں تاکہ اصل لاگت سامنے آئے۔</p>
+<div class="table-wrap"><table><thead><tr><th>مد</th><th>طے شدہ رقم</th><th>ادا شدہ</th><th>باقی</th><th>تاریخ</th><th>رسید یا ثبوت</th><th>نوٹ</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div></div>
+<div class="flip-page" data-unit="u07" data-unit-title="جلد 3، حصہ دوم۔ زمین ہاتھ میں" id="u07"><div class="page-unit-head"><svg class="motif-flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F6C9D4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="27" cy="29" r="6"/><circle cx="13" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle cx="20" cy="20" r="5" fill="#F2D98C"/></svg><h2>جلد 3، حصہ دوم۔ زمین ہاتھ میں</h2><svg class="motif-flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F6C9D4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="27" cy="29" r="6"/><circle cx="13" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle cx="20" cy="20" r="5" fill="#F2D98C"/></svg></div>
+<blockquote data-pid="biz-workbook:u07:p031"><strong>اصول:</strong> ملکیت ملنا آخر نہیں، حفاظت اور انتظام اس کے بعد شروع ہوتا ہے۔</blockquote>
+<blockquote data-pid="biz-workbook:u07:p032"><strong>اگلا قدم:</strong> تعمیر یا کرایے کا ایک مرحلہ بجٹ اور اصل خرچ کے ساتھ لکھیں۔</blockquote>
+<h4>شیٹ۔ تعمیر کا مرحلہ وار بجٹ</h4>
+<p data-pid="biz-workbook:u07:p033">جلد و حصہ: جلد 3، حصہ دوم۔ زمین ہاتھ میں</p>
+<p data-pid="biz-workbook:u07:p034">ہدایت: ہر مرحلے کی ادائیگی کام دیکھ کر لکھیں، پیشگی کی حد پہلے طے کریں۔</p></div>
+<div class="flip-page" data-unit="u07" data-unit-title="جلد 3، حصہ دوم۔ زمین ہاتھ میں"><div class="table-wrap"><table><thead><tr><th>مرحلہ</th><th>طے شدہ رقم</th><th>پیشگی</th><th>کام کی حالت</th><th>ادا شدہ</th><th>باقی</th><th>نقائص یا نوٹ</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<h4>شیٹ۔ کرایہ نامہ جانچ اور کرایہ حساب شیٹ</h4>
+<p data-pid="biz-workbook:u07:p035">جلد و حصہ: جلد 3، حصہ دوم۔ زمین ہاتھ میں</p>
+<p data-pid="biz-workbook:u07:p036">ہدایت: کرایہ، سیکیورٹی اور مرمت کی ذمہ داری پہلے دن واضح لکھیں۔</p>
+<div class="table-wrap"><table><thead><tr><th>کرایہ دار</th><th>ماہانہ کرایہ</th><th>سیکیورٹی</th><th>ادائیگی کی تاریخ</th><th>وصول شدہ</th><th>بقایا</th><th>مرمت کی ذمہ داری</th><th>نوٹ</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div></div>
+<div class="flip-page" data-unit="u08" data-unit-title="جلد 4، حصہ اول۔ پردیس" id="u08"><div class="page-unit-head"><svg class="motif-flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F6C9D4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="27" cy="29" r="6"/><circle cx="13" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle cx="20" cy="20" r="5" fill="#F2D98C"/></svg><h2>جلد 4، حصہ اول۔ پردیس</h2><svg class="motif-flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F6C9D4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="27" cy="29" r="6"/><circle cx="13" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle cx="20" cy="20" r="5" fill="#F2D98C"/></svg></div>
+<blockquote data-pid="biz-workbook:u08:p037"><strong>اصول:</strong> پیسہ بھیجنا کاروبار نہیں، واپسی کا حساب کاروبار کی بنیاد ہے۔</blockquote>
+<blockquote data-pid="biz-workbook:u08:p038"><strong>اگلا قدم:</strong> اس مہینے کی کمائی، خرچ، ترسیل اور بچت ایک سطر میں لکھیں۔</blockquote>
+<h4>شیٹ۔ پردیس کی کمائی اور ترسیل شیٹ</h4>
+<p data-pid="biz-workbook:u08:p039">جلد و حصہ: جلد 4، حصہ اول۔ پردیس</p>
+<p data-pid="biz-workbook:u08:p040">ہدایت: قرض کی قسط الگ خانے میں رکھیں تاکہ بچت صاف نظر آئے۔</p></div>
+<div class="flip-page" data-unit="u08" data-unit-title="جلد 4، حصہ اول۔ پردیس"><div class="table-wrap"><table><thead><tr><th>مہینہ</th><th>تنخواہ یا کمائی</th><th>رہائش اور خرچ</th><th>قرض کی قسط</th><th>گھر بھیجی رقم</th><th>بچت</th><th>کل بچت</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<h4>شیٹ۔ واپسی کا حساب شیٹ</h4>
+<p data-pid="biz-workbook:u08:p041">جلد و حصہ: جلد 4، حصہ اول۔ پردیس</p>
+<p data-pid="biz-workbook:u08:p042">ہدایت: واپسی سے پہلے باقی قرض، بچت اور کاروباری سرمایہ الگ الگ لکھیں۔</p>
+<div class="table-wrap"><table><thead><tr><th>مد</th><th>رقم</th><th>کس کے پاس ہے</th><th>کب ملے گی</th><th>کاروبار کے لیے رکھا</th><th>گھر کے لیے رکھا</th><th>نوٹ</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div></div>
+<div class="flip-page" data-unit="u09" data-unit-title="جلد 4، حصہ دوم۔ ڈوبنا اور اٹھنا" id="u09"><div class="page-unit-head"><svg class="motif-flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F6C9D4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="27" cy="29" r="6"/><circle cx="13" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle cx="20" cy="20" r="5" fill="#F2D98C"/></svg><h2>جلد 4، حصہ دوم۔ ڈوبنا اور اٹھنا</h2><svg class="motif-flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F6C9D4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="27" cy="29" r="6"/><circle cx="13" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle cx="20" cy="20" r="5" fill="#F2D98C"/></svg></div>
+<blockquote data-pid="biz-workbook:u09:p043"><strong>اصول:</strong> اٹھنا ہر بار ممکن نہیں، مگر حساب صاف رکھنا ہر بار ممکن ہے۔</blockquote>
+<blockquote data-pid="biz-workbook:u09:p044"><strong>اگلا قدم:</strong> نقصان، قرض اور باقی اثاثے تین الگ خانوں میں آج لکھیں۔</blockquote>
+<h4>شیٹ۔ نقصان، قرض اور اثاثہ شیٹ</h4>
+<p data-pid="biz-workbook:u09:p045">جلد و حصہ: جلد 4، حصہ دوم۔ ڈوبنا اور اٹھنا</p>
+<p data-pid="biz-workbook:u09:p046">ہدایت: حقوق ادا کرنے کی ترتیب رقم اور تاریخ کے ساتھ لکھیں۔</p></div>
+<div class="flip-page" data-unit="u09" data-unit-title="جلد 4، حصہ دوم۔ ڈوبنا اور اٹھنا"><div class="table-wrap"><table><thead><tr><th>نام یا مد</th><th>قسم</th><th>رقم</th><th>آخری تاریخ</th><th>ادا شدہ</th><th>باقی</th><th>اگلا قدم</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<h4>شیٹ۔ دوبارہ آغاز کا فیصلہ نوٹ</h4>
+<p data-pid="biz-workbook:u09:p047">جلد و حصہ: جلد 4، حصہ دوم۔ ڈوبنا اور اٹھنا</p>
+<p data-pid="biz-workbook:u09:p048">ہدایت: نیا آغاز مہارت اور دستیاب نقدی دیکھ کر لکھیں، امید پر نہیں۔</p>
+<div class="table-wrap"><table><thead><tr><th>سوال</th><th>میرا جواب</th><th>ثبوت یا عدد</th><th>خطرہ</th><th>فیصلہ</th><th>پہلا قدم</th><th>جائزے کی تاریخ</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div></div>
+<div class="flip-page" data-unit="u10" data-unit-title="جلد 5، حصہ اول۔ مال بنانا، مال بچانا" id="u10"><div class="page-unit-head"><svg class="motif-flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F6C9D4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="27" cy="29" r="6"/><circle cx="13" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle cx="20" cy="20" r="5" fill="#F2D98C"/></svg><h2>جلد 5، حصہ اول۔ مال بنانا، مال بچانا</h2><svg class="motif-flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F6C9D4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="27" cy="29" r="6"/><circle cx="13" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle cx="20" cy="20" r="5" fill="#F2D98C"/></svg></div>
+<blockquote data-pid="biz-workbook:u10:p049"><strong>اصول:</strong> پیمانہ، گنتی اور فرق کا نوٹ مال کی حفاظت ہے۔</blockquote>
+<blockquote data-pid="biz-workbook:u10:p050"><strong>اگلا قدم:</strong> ایک آرڈر کا حساب شروع سے آخر تک اسی شیٹ پر چلائیں۔</blockquote>
+<h4>شیٹ۔ آرڈر کا پیداواری حساب</h4>
+<p data-pid="biz-workbook:u10:p051">جلد و حصہ: جلد 5، حصہ اول۔ مال بنانا، مال بچانا</p>
+<p data-pid="biz-workbook:u10:p052">ہدایت: خام مال، ضیاع، مزدوری اور تاخیر ایک ہی آرڈر سے جوڑ کر لکھیں۔</p></div>
+<div class="flip-page" data-unit="u10" data-unit-title="جلد 5، حصہ اول۔ مال بنانا، مال بچانا"><div class="table-wrap"><table><thead><tr><th>آرڈر</th><th>خام مال کی لاگت</th><th>ضائع شدہ مال</th><th>دوبارہ استعمال</th><th>مزدوری</th><th>تاخیر کا خرچ</th><th>قیمت</th><th>خالص نتیجہ</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<h4>شیٹ۔ گنتی اور فرق کا نوٹ</h4>
+<p data-pid="biz-workbook:u10:p053">جلد و حصہ: جلد 5، حصہ اول۔ مال بنانا، مال بچانا</p>
+<p data-pid="biz-workbook:u10:p054">ہدایت: فرق نظر آئے تو رک کر وجہ لکھیں، الزام بعد میں، گنتی پہلے۔</p>
+<div class="table-wrap"><table><thead><tr><th>تاریخ</th><th>چیز</th><th>کاپی کی گنتی</th><th>اصل گنتی</th><th>فرق</th><th>ممکنہ وجہ</th><th>فیصلہ</th><th>ذمہ دار</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div></div>
+<div class="flip-page" data-unit="u11" data-unit-title="جلد 5، حصہ دوم۔ دکان اور ڈیجیٹل دنیا" id="u11"><div class="page-unit-head"><svg class="motif-flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F6C9D4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="27" cy="29" r="6"/><circle cx="13" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle cx="20" cy="20" r="5" fill="#F2D98C"/></svg><h2>جلد 5، حصہ دوم۔ دکان اور ڈیجیٹل دنیا</h2><svg class="motif-flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="#F6C9D4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="27" cy="29" r="6"/><circle cx="13" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle cx="20" cy="20" r="5" fill="#F2D98C"/></svg></div>
+<blockquote data-pid="biz-workbook:u11:p055"><strong>اصول:</strong> اوزار مالک نہیں، ملازم ہے۔ رکو، تصدیق کرو، ریکارڈ رکھو۔</blockquote>
+<blockquote data-pid="biz-workbook:u11:p056"><strong>اگلا قدم:</strong> ایک آن لائن فروخت کا کمیشن سے خالص وصولی تک حساب لکھیں۔</blockquote>
+<h4>شیٹ۔ پلیٹ فارم فروخت اور خالص وصولی شیٹ</h4>
+<p data-pid="biz-workbook:u11:p057">جلد و حصہ: جلد 5، حصہ دوم۔ دکان اور ڈیجیٹل دنیا</p>
+<p data-pid="biz-workbook:u11:p058">ہدایت: فروخت کی قیمت کے ساتھ ہر کٹوتی لکھیں تاکہ اصل وصولی معلوم ہو۔</p></div>
+<div class="flip-page" data-unit="u11" data-unit-title="جلد 5، حصہ دوم۔ دکان اور ڈیجیٹل دنیا"><div class="table-wrap"><table><thead><tr><th>تاریخ</th><th>چیز</th><th>فروخت قیمت</th><th>کمیشن</th><th>پیکنگ</th><th>ترسیل</th><th>واپسی کا خرچ</th><th>خالص وصولی</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<h4>شیٹ۔ رسید اور ریکارڈ جانچ شیٹ</h4>
+<p data-pid="biz-workbook:u11:p059">جلد و حصہ: جلد 5، حصہ دوم۔ دکان اور ڈیجیٹل دنیا</p>
+<p data-pid="biz-workbook:u11:p060">ہدایت: رقم آنے کا دعویٰ، تصدیق اور ریکارڈ تین الگ باتیں ہیں، تینوں لکھیں۔</p>
+<div class="table-wrap"><table><thead><tr><th>تاریخ</th><th>گاہک</th><th>دعویٰ شدہ رقم</th><th>تصدیق کیسے ہوئی</th><th>رجسٹر میں درج</th><th>فرق</th><th>فیصلہ</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div></div>
+<div class="flip-page endpage" data-unit="end" data-unit-title="اختتام"><svg class="motif-butterfly" viewBox="0 0 60 50" aria-hidden="true"><path d="M30 24 C20 4 5 7 8 21 C10 31 22 30 30 24 Z" fill="#F6C9D4"/><path d="M30 24 C40 4 55 7 52 21 C50 31 38 30 30 24 Z" fill="#F2A9BC"/><path d="M30 26 C24 33 20 42 24 46 C27 48 30 40 30 26 Z" fill="#F9DCE3"/><path d="M30 26 C36 33 40 42 36 46 C33 48 30 40 30 26 Z" fill="#F4B8C9"/><ellipse cx="30" cy="28" rx="2.4" ry="9" fill="#7FA98C"/><path d="M28 20 Q26 14 22 12 M32 20 Q34 14 38 12" stroke="#7FA98C" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg><h3>کتاب مکمل ہوئی۔</h3><p><a href="index.html">شیلف پر واپس</a></p></div>
+    </div>
+    <div class="rd-controls">
+      <button class="rd-btn" id="prevBtn" type="button">پچھلا</button>
+      <div class="rd-dots" id="dots" role="tablist" aria-label="صفحات"></div>
+      <button class="rd-btn" id="nextBtn" type="button">اگلا</button>
+      <span class="rd-count" id="count"></span>
+    </div>
+  </div>
+</main>
+
+<div id="note-toolbar" class="note-toolbar" hidden>
+  <button type="button" data-act="highlight">نمایاں کریں</button>
+  <button type="button" data-act="note">حاشیہ لکھیں</button>
+  <button type="button" data-act="change">تبدیلی کی ہدایت</button>
+</div>
+<div id="note-dialog" class="note-dialog" hidden>
+  <h3 id="note-dialog-title">حاشیہ</h3>
+  <p id="note-dialog-quote" class="note-dialog-quote"></p>
+  <label for="note-dialog-text" id="note-dialog-label">اپنا نوٹ لکھیں</label>
+  <textarea id="note-dialog-text" rows="4" dir="rtl"></textarea>
+  <div class="note-dialog-actions">
+    <button type="button" id="note-dialog-save">محفوظ کریں</button>
+    <button type="button" id="note-dialog-cancel">منسوخ کریں</button>
+  </div>
+</div>
+<aside id="notes-panel" class="notes-panel" hidden aria-label="نوٹس">
+  <div class="notes-panel-head">
+    <h2>اس کتاب کے نوٹس <span id="notes-count"></span></h2>
+    <div class="notes-panel-actions">
+      <button type="button" id="export-notes-panel">تمام نوٹس ایکسپورٹ کریں</button>
+      <button type="button" id="notes-panel-close-text">بند کریں</button>
+      <button type="button" id="notes-panel-close" aria-label="بند کریں">✕</button>
+    </div>
+  </div>
+  <p class="notes-panel-hint">نوٹ آپ کے براؤزر میں محفوظ رہتے ہیں۔ ایکسپورٹ سے تمام کتابوں کے نوٹس ایک فائل میں مل جائیں گے۔</p>
+  <div id="notes-list" class="notes-list"></div>
+  <div class="notes-panel-foot">
+    <button type="button" id="notes-clear-book">اس کتاب کے نوٹس صاف کریں</button>
+  </div>
+</aside>
+<div id="note-toast" class="note-toast" hidden></div>
+
+<script src="gate.js"></script>
+<script src="sound.js"></script>
+<script src="reader.js"></script>
+<script src="annotations.js"></script>
+</body>
+</html>

@@ -19,91 +19,55 @@
       "em_dash": 0
     },
     {
-      "slug": "biz-01",
-      "title": "لین دین، معاہدہ، معاملات",
-      "units": 18,
-      "words": 29612,
+      "slug": "biz-vol-1",
+      "title": "لین دین اور دستخط",
+      "units": 28,
+      "words": 42222,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 0
     },
     {
-      "slug": "biz-02",
-      "title": "دستخط سے پہلے",
-      "units": 16,
-      "words": 28606,
+      "slug": "biz-vol-2",
+      "title": "چھوٹا آغاز، دکان کا پیسہ",
+      "units": 26,
+      "words": 43614,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 0
     },
     {
-      "slug": "biz-03",
-      "title": "چھوٹا آغاز: ریڑھی سے دکان، گھر سے مارکیٹ",
-      "units": 16,
-      "words": 29675,
+      "slug": "biz-vol-3",
+      "title": "زمین خریدنا، زمین ہاتھ میں",
+      "units": 26,
+      "words": 44553,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 0
     },
     {
-      "slug": "biz-04",
-      "title": "دکان کا پیسہ",
-      "units": 16,
-      "words": 28430,
+      "slug": "biz-vol-4",
+      "title": "پردیس، ڈوبنا اور اٹھنا",
+      "units": 28,
+      "words": 46604,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 0
     },
     {
-      "slug": "biz-05",
-      "title": "مال بنانا، مال بچانا",
-      "units": 16,
-      "words": 27686,
+      "slug": "biz-vol-5",
+      "title": "مال بنانا، مال بیچنا",
+      "units": 26,
+      "words": 41415,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 0
     },
     {
-      "slug": "biz-06",
-      "title": "زمین خریدنا",
-      "units": 16,
-      "words": 28977,
-      "markers": 0,
-      "images_dropped": 0,
-      "em_dash": 0
-    },
-    {
-      "slug": "biz-07",
-      "title": "زمین ہاتھ میں",
-      "units": 16,
-      "words": 27818,
-      "markers": 0,
-      "images_dropped": 0,
-      "em_dash": 0
-    },
-    {
-      "slug": "biz-08",
-      "title": "پردیس",
-      "units": 16,
-      "words": 28884,
-      "markers": 0,
-      "images_dropped": 0,
-      "em_dash": 0
-    },
-    {
-      "slug": "biz-09",
-      "title": "ڈوبنا اور اٹھنا",
-      "units": 16,
-      "words": 26156,
-      "markers": 0,
-      "images_dropped": 0,
-      "em_dash": 0
-    },
-    {
-      "slug": "biz-10",
-      "title": "دکان اور ڈیجیٹل دنیا",
-      "units": 16,
-      "words": 26154,
+      "slug": "biz-workbook",
+      "title": "پانچ کاروباری جلدوں کی ورک بک شیٹس",
+      "units": 10,
+      "words": 3134,
       "markers": 0,
       "images_dropped": 0,
       "em_dash": 0
@@ -622,9 +586,9 @@
       "em_dash": 0
     }
   ],
-  "total_units": 980,
-  "total_words": 1980602,
-  "business_words": 281998,
+  "total_units": 962,
+  "total_words": 1920146,
+  "business_words": 221542,
   "em_dash_ui_files": [],
   "link_problems": [],
   "gate": {
